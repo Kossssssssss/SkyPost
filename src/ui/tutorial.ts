@@ -1,6 +1,5 @@
 import Phaser from 'phaser';
 import type { GameScene } from '../scenes/GameScene.ts';
-import { ENV_OFF } from '../core/sim.ts';
 import { t, type TextKey } from '../core/i18n.ts';
 import { hintPanel, inkHex, label } from './widgets.ts';
 import { milestone } from '../platform/analytics.ts';
@@ -10,6 +9,22 @@ export type TutStep = 'hold' | 'release' | 'stamp' | 'land' | 'done';
 
 // Кроки для аналітики: номер у назві, щоб воронка навчання йшла по порядку (stamp буває пропущено)
 const STEP_NO: Record<TutStep, number> = { hold: 1, release: 2, stamp: 3, land: 4, done: 5 };
+
+// Кінчик пальця на полотні tut-hand-up (частки ширини й висоти)
+const HAND_TIP = { x: 0.343, y: 0.01 };
+// Зсув кінчика натиснутого пальця (tut-hand-down) від HAND_TIP — звідти розходяться кільця
+const PRESS_TIP = { x: 0.097, y: 0.063 };
+// Цикл жесту «натисни»: коротко піднято, довше натиснуто (з кільцями в мить дотику)
+const HOLD_CYCLE = 1.6;
+const HOLD_UP = 0.4;
+// Скільки рука «відпусти» ще видна після того, як гравець відпустив (останні 0.3 с згасає)
+const RELEASE_LINGER = 1.2;
+// Висота руки на екрані (у частках u) і де стоїть кінчик пальця (частки ширини й висоти екрана)
+const HAND_H = 240;
+const HAND_POS = { x: 0.78, y: 0.58 };
+
+// tap — жест «натисни» по колу; pressed — палець натиснутий і стоїть; up — палець піднятий («відпусти»)
+type HandMode = 'tap' | 'pressed' | 'up' | 'hidden';
 
 const TEXT: Record<Exclude<TutStep, 'done'>, TextKey> = {
   hold: 'tut_hold',
@@ -26,6 +41,11 @@ export class Tutorial
   private u: number;
   private bubble?: Phaser.GameObjects.Container;
   private g: Phaser.GameObjects.Graphics;
+  private hand?: Phaser.GameObjects.Image;
+  private handT = 0;
+  private handMode: HandMode = 'hidden';
+  private visT = 0;
+  private releasedT = 0;
   private t = 0;
   private airborne = 0;
   private calm = 0;
@@ -40,18 +60,26 @@ export class Tutorial
     this.report();
     this.g = scene.add.graphics();
     layer.add( this.g );
+    if ( scene.textures.exists( 'tut-hand-up' ) && scene.textures.exists( 'tut-hand-down' ) )
+    {
+      // Початок координат — кінчик піднятого пальця: натиснутий кадр на тому ж полотні, тож його палець сам опускається
+      this.hand = scene.add.image( 0, 0, 'tut-hand-up' ).setOrigin( HAND_TIP.x, HAND_TIP.y ).setVisible( false );
+      layer.add( this.hand );
+    }
     this.showText();
   }
 
   destroy(): void
   {
     this.g.destroy();
+    this.hand?.destroy();
     this.bubble?.destroy();
   }
 
   private go( step: TutStep ): void
   {
     this.step = step;
+    this.releasedT = 0;
     this.stepT = 0;
     this.report();
     this.showText();
@@ -126,10 +154,10 @@ export class Tutorial
           break;
       }
     }
-    this.draw( gs );
+    this.draw( gs, dt );
   }
 
-  private draw( gs: GameScene ): void
+  private draw( gs: GameScene, dt: number ): void
   {
     const g = this.g;
     const u = this.u;
@@ -138,18 +166,8 @@ export class Tutorial
     const toScreen = ( x: number, y: number ) => ( { x: ( x - cam.worldView.x ) * cam.zoom, y: ( y - cam.worldView.y ) * cam.zoom } );
     const s = gs.s;
     const lvl = gs.lvl;
-    if ( this.step === 'hold' )
-    {
-      // Кола, що розходяться від кулі, — універсальний знак «натисни й тримай»
-      const p = toScreen( s.x, s.y - ENV_OFF );
-      for ( let i = 0; i < 2; i++ )
-      {
-        const k = ( this.t * 0.8 + i * 0.5 ) % 1;
-        g.lineStyle( 5 * u, 0xffffff, ( 1 - k ) * 0.9 );
-        g.strokeCircle( p.x, p.y, ( 40 + k * 70 ) * u * cam.zoom * 0.7 );
-      }
-    }
-    else if ( this.step === 'stamp' )
+    this.drawHand( gs, dt );
+    if ( this.step === 'stamp' )
     {
       const p = toScreen( lvl.stamp.x, lvl.stamp.y );
       this.arrow( p.x, p.y - 50 * u * cam.zoom * 0.7 );
@@ -159,6 +177,102 @@ export class Tutorial
       const tg = lvl.targets[ Math.min( s.target, lvl.targets.length - 1 ) ];
       const p = toScreen( tg.x, tg.y - 90 );
       this.arrow( p.x, p.y );
+    }
+  }
+
+  // Який жест показує рука на цьому кроці
+  private pickHandMode( gs: GameScene, dt: number ): HandMode
+  {
+    switch ( this.step )
+    {
+      case 'hold':
+        // «Натисни», а коли гравець натиснув — палець стоїть натиснутим
+        return gs.burning ? 'pressed' : 'tap';
+      case 'release':
+        // Палець піднятий, поки гравець тримає, і ще трохи після того, як відпустив
+        this.releasedT = gs.burning ? 0 : this.releasedT + dt;
+        return this.releasedT < RELEASE_LINGER ? 'up' : 'hidden';
+      case 'stamp':
+        // Поки марку не взято — «натисни, відпусти» по колу: до марки підіймаються короткими натисканнями
+        return 'tap';
+      default:
+        return 'hidden';
+    }
+  }
+
+  // Рука в правій частині екрана, не на кулі: тиснути можна будь-де
+  private drawHand( gs: GameScene, dt: number ): void
+  {
+    const hand = this.hand;
+    if ( !hand )
+    {
+      return;
+    }
+    const mode = this.pickHandMode( gs, dt );
+    const wasHidden = !hand.visible;
+    // Жест щоразу починається спочатку, коли змінюється
+    this.handT = mode === this.handMode ? this.handT + dt : 0;
+    this.handMode = mode;
+    if ( mode === 'hidden' )
+    {
+      hand.setVisible( false );
+      return;
+    }
+    const u = this.u;
+    let down = mode === 'pressed';
+    let dy = 0;
+    // Рука, що щойно з'явилась, проявляється, а не вистрибує
+    this.visT = wasHidden ? 0 : this.visT + dt;
+    let alpha = Math.min( 1, this.visT / 0.15 );
+    if ( mode === 'tap' )
+    {
+      const k = this.handT % HOLD_CYCLE;
+      down = k >= HOLD_UP;
+      if ( !down )
+      {
+        // Рука підлітає до екрана перед дотиком
+        dy = ( 1 - k / HOLD_UP ) * 26 * u;
+      }
+    }
+    else if ( mode === 'up' )
+    {
+      // Палець відривається: рука трохи відходить угору й так стоїть, а наприкінці згасає
+      dy = -Math.min( 1, this.handT / 0.25 ) * 24 * u;
+      alpha = Math.min( alpha, ( RELEASE_LINGER - this.releasedT ) / 0.3 );
+    }
+    const tex = down ? 'tut-hand-down' : 'tut-hand-up';
+    const tap = mode === 'tap' && down && hand.texture.key !== tex;
+    hand.setTexture( tex );
+    hand.setDisplaySize( HAND_H * u * hand.width / hand.height, HAND_H * u );
+    const x = this.scene.scale.width * HAND_POS.x;
+    const y = this.scene.scale.height * HAND_POS.y;
+    if ( tap )
+    {
+      this.tapRings( x + PRESS_TIP.x * hand.displayWidth, y + PRESS_TIP.y * hand.displayHeight );
+    }
+    hand.setPosition( x, y + dy );
+    hand.setAlpha( alpha );
+    hand.setVisible( true );
+  }
+
+  // Мить дотику: від кінчика пальця розходяться два акварельні кільця
+  private tapRings( x: number, y: number ): void
+  {
+    if ( !this.scene.textures.exists( 'tut-ring' ) )
+    {
+      return;
+    }
+    const u = this.u;
+    for ( let i = 0; i < 2; i++ )
+    {
+      const r = this.scene.add.image( x, y, 'tut-ring' ).setAlpha( 0.9 );
+      r.setDisplaySize( 30 * u, 30 * u );
+      const end = r.scaleX * ( 150 / 30 );
+      this.layer.addAt( r, this.layer.getIndex( this.hand! ) );
+      this.scene.tweens.add( {
+        targets: r, scaleX: end, scaleY: end, alpha: 0, duration: 650, delay: i * 160, ease: 'Sine.out',
+        onComplete: () => r.destroy()
+      } );
     }
   }
 

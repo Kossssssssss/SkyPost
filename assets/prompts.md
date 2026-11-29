@@ -3226,3 +3226,283 @@
 - input_image_0: assets/ref/cover_old_512.png
 - input_image_1: assets/ref/cover4_bottom_11_512.png
 - промпт: A cheerful fox mail pilot with aviator goggles and a red scarf rides in a wicker basket under a red and white striped hot-air balloon, waving a letter, flying through a bright blue sky with fluffy white clouds, the balloon top touches the top edge of the image, the basket in the lower middle of the image. White wind swirls carry paper envelopes and red postage stamps around the balloon. Below the basket, green grassy hills with yellow flowers slope down to a small blue sea bay in the center with a red and white lighthouse; a blue mailbox with a raised red flag on the right hill; snowy mountain peak and a dark storm cloud with a small lightning bolt in the upper right corner. Wide landscape game cover key art, the scene fills the entire image. Bright saturated colors, soft warm sunlight, smooth cartoon shading, polished mobile game key art illustration in the style of the reference image
+
+## assets/raw/tut_hand_11.png
+- дата: 2026-11-29 17:31
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Two identical cartoon hands side by side in a row with even spacing, each hand with the index finger pointing straight down and the other fingers curled into a soft fist, warm peach skin, a faded brick red sleeve cuff at the wrist, the wrist at the top. The left hand is raised with its straight fingertip in the air. The right hand is pressed down with its fingertip slightly bent, three short sepia ink tap marks around the fingertip. Front view, both hands fully in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_hand_22.png
+- дата: 2026-11-29 17:31
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Two identical cartoon hands side by side in a row with even spacing, each hand with the index finger pointing straight down and the other fingers curled into a soft fist, warm peach skin, a faded brick red sleeve cuff at the wrist, the wrist at the top. The left hand is raised with its straight fingertip in the air. The right hand is pressed down with its fingertip slightly bent, three short sepia ink tap marks around the fingertip. Front view, both hands fully in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_hand_33.png
+- дата: 2026-11-29 17:32
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Two identical cartoon hands side by side in a row with even spacing, each hand with the index finger pointing straight down and the other fingers curled into a soft fist, warm peach skin, a faded brick red sleeve cuff at the wrist, the wrist at the top. The left hand is raised with its straight fingertip in the air. The right hand is pressed down with its fingertip slightly bent, three short sepia ink tap marks around the fingertip. Front view, both hands fully in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_hand_44.png
+- дата: 2026-11-29 17:32
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Two identical cartoon hands side by side in a row with even spacing, each hand with the index finger pointing straight down and the other fingers curled into a soft fist, warm peach skin, a faded brick red sleeve cuff at the wrist, the wrist at the top. The left hand is raised with its straight fingertip in the air. The right hand is pressed down with its fingertip slightly bent, three short sepia ink tap marks around the fingertip. Front view, both hands fully in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_point_11.png
+- дата: 2026-11-29 17:32
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 11, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single cartoon pointing hand seen from the side, the index finger extended straight and pointing diagonally up to the upper left, the thumb resting along the curled middle finger, the other three fingers curled into the palm, warm peach skin, a faded brick red sleeve cuff at the wrist at the lower right, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_point_22.png
+- дата: 2026-11-29 17:32
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 22, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single cartoon pointing hand seen from the side, the index finger extended straight and pointing diagonally up to the upper left, the thumb resting along the curled middle finger, the other three fingers curled into the palm, warm peach skin, a faded brick red sleeve cuff at the wrist at the lower right, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_point_33.png
+- дата: 2026-11-29 17:32
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 33, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single cartoon pointing hand seen from the side, the index finger extended straight and pointing diagonally up to the upper left, the thumb resting along the curled middle finger, the other three fingers curled into the palm, warm peach skin, a faded brick red sleeve cuff at the wrist at the lower right, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_point_44.png
+- дата: 2026-11-29 17:32
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 44, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single cartoon pointing hand seen from the side, the index finger extended straight and pointing diagonally up to the upper left, the thumb resting along the curled middle finger, the other three fingers curled into the palm, warm peach skin, a faded brick red sleeve cuff at the wrist at the lower right, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_cursor_11.png
+- дата: 2026-11-29 17:37
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/hand_cursor_ref_512.png
+- промпт: A single cartoon pointing hand icon in the shape of a mouse cursor hand, the index finger extended straight up, the thumb sticking out to the left, the other three fingers folded with rounded knuckles, the hand ends at a clean rounded wrist edge, plump rounded fingers with soft volume shading and a warm highlight on each finger, warm peach skin, front view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_cursor_22.png
+- дата: 2026-11-29 17:37
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/hand_cursor_ref_512.png
+- промпт: A single cartoon pointing hand icon in the shape of a mouse cursor hand, the index finger extended straight up, the thumb sticking out to the left, the other three fingers folded with rounded knuckles, the hand ends at a clean rounded wrist edge, plump rounded fingers with soft volume shading and a warm highlight on each finger, warm peach skin, front view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_cursor_33.png
+- дата: 2026-11-29 17:37
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/hand_cursor_ref_512.png
+- промпт: A single cartoon pointing hand icon in the shape of a mouse cursor hand, the index finger extended straight up, the thumb sticking out to the left, the other three fingers folded with rounded knuckles, the hand ends at a clean rounded wrist edge, plump rounded fingers with soft volume shading and a warm highlight on each finger, warm peach skin, front view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_cursor_44.png
+- дата: 2026-11-29 17:37
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/hand_cursor_ref_512.png
+- промпт: A single cartoon pointing hand icon in the shape of a mouse cursor hand, the index finger extended straight up, the thumb sticking out to the left, the other three fingers folded with rounded knuckles, the hand ends at a clean rounded wrist edge, plump rounded fingers with soft volume shading and a warm highlight on each finger, warm peach skin, front view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_11.png
+- дата: 2026-11-29 17:40
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 11, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/hand_glove_ref_512.png
+- промпт: A single cartoon hand in a puffy warm cream white glove, the index finger extended and pointing diagonally up to the upper left, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the lower right, three soft sepia stitch lines on the back of the glove, rounded chunky shapes with soft dusty blue shading in the folds, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_22.png
+- дата: 2026-11-29 17:40
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 22, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/hand_glove_ref_512.png
+- промпт: A single cartoon hand in a puffy warm cream white glove, the index finger extended and pointing diagonally up to the upper left, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the lower right, three soft sepia stitch lines on the back of the glove, rounded chunky shapes with soft dusty blue shading in the folds, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_33.png
+- дата: 2026-11-29 17:40
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/hand_glove_ref_512.png
+- промпт: A single cartoon hand in a puffy warm cream white glove, the index finger extended and pointing diagonally up to the upper left, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the lower right, three soft sepia stitch lines on the back of the glove, rounded chunky shapes with soft dusty blue shading in the folds, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_44.png
+- дата: 2026-11-29 17:40
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/hand_glove_ref_512.png
+- промпт: A single cartoon hand in a puffy warm cream white glove, the index finger extended and pointing diagonally up to the upper left, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the lower right, three soft sepia stitch lines on the back of the glove, rounded chunky shapes with soft dusty blue shading in the folds, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_press_11.png
+- дата: 2026-11-29 17:43
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/approved/tut_glove_33_512.png
+- промпт: The same cartoon hand in a puffy warm cream white glove pressing a button, the index finger bent at the middle joint and pushing its fingertip firmly forward to the upper left, the fingertip slightly squashed flat, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the lower right, three short curved sepia ink tap lines around the fingertip, rounded chunky shapes with soft dusty blue shading in the folds, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_press_22.png
+- дата: 2026-11-29 17:43
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/approved/tut_glove_33_512.png
+- промпт: The same cartoon hand in a puffy warm cream white glove pressing a button, the index finger bent at the middle joint and pushing its fingertip firmly forward to the upper left, the fingertip slightly squashed flat, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the lower right, three short curved sepia ink tap lines around the fingertip, rounded chunky shapes with soft dusty blue shading in the folds, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_press_33.png
+- дата: 2026-11-29 17:43
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/approved/tut_glove_33_512.png
+- промпт: The same cartoon hand in a puffy warm cream white glove pressing a button, the index finger bent at the middle joint and pushing its fingertip firmly forward to the upper left, the fingertip slightly squashed flat, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the lower right, three short curved sepia ink tap lines around the fingertip, rounded chunky shapes with soft dusty blue shading in the folds, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_press_44.png
+- дата: 2026-11-29 17:43
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/approved/tut_glove_33_512.png
+- промпт: The same cartoon hand in a puffy warm cream white glove pressing a button, the index finger bent at the middle joint and pushing its fingertip firmly forward to the upper left, the fingertip slightly squashed flat, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the lower right, three short curved sepia ink tap lines around the fingertip, rounded chunky shapes with soft dusty blue shading in the folds, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_down_11.png
+- дата: 2026-11-29 17:43
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 11, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A cartoon hand in a puffy warm cream white glove pressing down on a button with its fingertip, the hand tilted forward with the index finger bent and pointing straight down, the fingertip squashed flat against the ground line, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the upper right, three short curved sepia ink tap lines on both sides of the fingertip, rounded chunky shapes with soft dusty blue shading in the folds, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_down_22.png
+- дата: 2026-11-29 17:43
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 22, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A cartoon hand in a puffy warm cream white glove pressing down on a button with its fingertip, the hand tilted forward with the index finger bent and pointing straight down, the fingertip squashed flat against the ground line, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the upper right, three short curved sepia ink tap lines on both sides of the fingertip, rounded chunky shapes with soft dusty blue shading in the folds, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_down_33.png
+- дата: 2026-11-29 17:43
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 33, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A cartoon hand in a puffy warm cream white glove pressing down on a button with its fingertip, the hand tilted forward with the index finger bent and pointing straight down, the fingertip squashed flat against the ground line, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the upper right, three short curved sepia ink tap lines on both sides of the fingertip, rounded chunky shapes with soft dusty blue shading in the folds, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_down_44.png
+- дата: 2026-11-29 17:44
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 44, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A cartoon hand in a puffy warm cream white glove pressing down on a button with its fingertip, the hand tilted forward with the index finger bent and pointing straight down, the fingertip squashed flat against the ground line, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the upper right, three short curved sepia ink tap lines on both sides of the fingertip, rounded chunky shapes with soft dusty blue shading in the folds, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_tap_11.png
+- дата: 2026-11-29 17:44
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/approved/tut_glove_33_down_512.png
+- промпт: The same cartoon hand in a puffy warm cream white glove pressing down with its fingertip, the index finger pointing straight down and slightly bent, the fingertip squashed flat, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the top, three short curved sepia ink tap lines on both sides of the fingertip, rounded chunky shapes with soft dusty blue shading in the folds, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_tap_22.png
+- дата: 2026-11-29 17:44
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/approved/tut_glove_33_down_512.png
+- промпт: The same cartoon hand in a puffy warm cream white glove pressing down with its fingertip, the index finger pointing straight down and slightly bent, the fingertip squashed flat, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the top, three short curved sepia ink tap lines on both sides of the fingertip, rounded chunky shapes with soft dusty blue shading in the folds, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_tap_33.png
+- дата: 2026-11-29 17:44
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/approved/tut_glove_33_down_512.png
+- промпт: The same cartoon hand in a puffy warm cream white glove pressing down with its fingertip, the index finger pointing straight down and slightly bent, the fingertip squashed flat, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the top, three short curved sepia ink tap lines on both sides of the fingertip, rounded chunky shapes with soft dusty blue shading in the folds, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_glove_tap_44.png
+- дата: 2026-11-29 17:44
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/approved/tut_glove_33_down_512.png
+- промпт: The same cartoon hand in a puffy warm cream white glove pressing down with its fingertip, the index finger pointing straight down and slightly bent, the fingertip squashed flat, the thumb tucked against the folded fingers, a rolled glove cuff at the wrist at the top, three short curved sepia ink tap lines on both sides of the fingertip, rounded chunky shapes with soft dusty blue shading in the folds, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_tap_pair_11.png
+- дата: 2026-11-29 17:46
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00299
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/hand_tap_pair_ref_512.png
+- промпт: Two identical simple cartoon hands side by side in a row with even spacing, both seen from the back, painted in warm cream white with soft dusty blue shading in the folds. The left hand has the index finger extended long and straight pointing up, the thumb sticking out to the left, the other three fingers folded. The right hand is the same hand pressing the screen, the index finger tilted toward the viewer so it looks short, the thumb sticking out to the left, the other three fingers folded. Each hand ends at a soft rounded wrist at the bottom. Both hands fully in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_tap_pair_22.png
+- дата: 2026-11-29 17:47
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00299
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/hand_tap_pair_ref_512.png
+- промпт: Two identical simple cartoon hands side by side in a row with even spacing, both seen from the back, painted in warm cream white with soft dusty blue shading in the folds. The left hand has the index finger extended long and straight pointing up, the thumb sticking out to the left, the other three fingers folded. The right hand is the same hand pressing the screen, the index finger tilted toward the viewer so it looks short, the thumb sticking out to the left, the other three fingers folded. Each hand ends at a soft rounded wrist at the bottom. Both hands fully in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_tap_pair_33.png
+- дата: 2026-11-29 17:47
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00299
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/hand_tap_pair_ref_512.png
+- промпт: Two identical simple cartoon hands side by side in a row with even spacing, both seen from the back, painted in warm cream white with soft dusty blue shading in the folds. The left hand has the index finger extended long and straight pointing up, the thumb sticking out to the left, the other three fingers folded. The right hand is the same hand pressing the screen, the index finger tilted toward the viewer so it looks short, the thumb sticking out to the left, the other three fingers folded. Each hand ends at a soft rounded wrist at the bottom. Both hands fully in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_tap_pair_44.png
+- дата: 2026-11-29 17:47
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00299
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: assets/ref/hand_tap_pair_ref_512.png
+- промпт: Two identical simple cartoon hands side by side in a row with even spacing, both seen from the back, painted in warm cream white with soft dusty blue shading in the folds. The left hand has the index finger extended long and straight pointing up, the thumb sticking out to the left, the other three fingers folded. The right hand is the same hand pressing the screen, the index finger tilted toward the viewer so it looks short, the thumb sticking out to the left, the other three fingers folded. Each hand ends at a soft rounded wrist at the bottom. Both hands fully in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_ring_11.png
+- дата: 2026-11-29 17:50
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 11, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single thin round ring painted with one brush stroke of warm cream white watercolor paint, an open circle outline with slightly uneven brush thickness and a thin sepia ink edge, the inside of the ring is the same flat solid pure green background, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_ring_22.png
+- дата: 2026-11-29 17:51
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single thin round ring painted with one brush stroke of warm cream white watercolor paint, an open circle outline with slightly uneven brush thickness and a thin sepia ink edge, the inside of the ring is the same flat solid pure green background, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_ring_33.png
+- дата: 2026-11-29 17:51
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 33, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single thin round ring painted with one brush stroke of warm cream white watercolor paint, an open circle outline with slightly uneven brush thickness and a thin sepia ink edge, the inside of the ring is the same flat solid pure green background, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/tut_ring_44.png
+- дата: 2026-11-29 17:51
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 44, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single thin round ring painted with one brush stroke of warm cream white watercolor paint, an open circle outline with slightly uneven brush thickness and a thin sepia ink edge, the inside of the ring is the same flat solid pure green background, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/wind_arrow_11.png
+- дата: 2026-11-29 18:15
+- модель: runware flux-2-klein-9b-kv, 1024x512, seed 11, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single wind gust arrow pointing to the right, a long horizontal arrow shaped from a soft flowing brush stroke with a curled swirl at its tail and a rounded arrowhead, warm cream white paint with soft dusty blue shading along the lower edge, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/wind_arrow_22.png
+- дата: 2026-11-29 18:15
+- модель: runware flux-2-klein-9b-kv, 1024x512, seed 22, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single wind gust arrow pointing to the right, a long horizontal arrow shaped from a soft flowing brush stroke with a curled swirl at its tail and a rounded arrowhead, warm cream white paint with soft dusty blue shading along the lower edge, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/wind_arrow_33.png
+- дата: 2026-11-29 18:15
+- модель: runware flux-2-klein-9b-kv, 1024x512, seed 33, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single wind gust arrow pointing to the right, a long horizontal arrow shaped from a soft flowing brush stroke with a curled swirl at its tail and a rounded arrowhead, warm cream white paint with soft dusty blue shading along the lower edge, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/wind_arrow_44.png
+- дата: 2026-11-29 18:15
+- модель: runware flux-2-klein-9b-kv, 1024x512, seed 44, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single wind gust arrow pointing to the right, a long horizontal arrow shaped from a soft flowing brush stroke with a curled swirl at its tail and a rounded arrowhead, warm cream white paint with soft dusty blue shading along the lower edge, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style

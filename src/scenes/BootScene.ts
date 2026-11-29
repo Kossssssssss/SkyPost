@@ -72,6 +72,11 @@ export function queueGameAssets( scene: Phaser.Scene ): void
   {
     load( id, 'assets/world/' + id + '.webp' );
   }
+  // Рука навчання: палець піднято / натиснуто, однакове полотно, низ кисті згасає; стрілка вітру для підказки про шари
+  for ( const id of [ 'tut-hand-up', 'tut-hand-down', 'tut-ring', 'wind-arrow' ] )
+  {
+    load( id, 'assets/world/' + id + '.webp' );
+  }
   // Монета — валюта покупок (зірки лишились тільки для відкриття світів)
   load( 'coin', 'assets/world/coin.webp' );
   // Печатка «!» на кнопці магазину, коли вистачає монет на покупку

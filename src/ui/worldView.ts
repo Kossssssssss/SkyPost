@@ -112,6 +112,7 @@ export class WorldView
   // Намальована вода: копії смуги, що повільно гойдаються
   private waterImgs: { img: Phaser.GameObjects.Image; x: number; y: number }[] = [];
   mailboxes: Phaser.GameObjects.Image[] = [];
+  private boundaryGlow?: Phaser.GameObjects.Graphics;
   markers: Phaser.GameObjects.Graphics[] = [];
   stamp: Phaser.GameObjects.Image;
   stampGlow: Phaser.GameObjects.Image;
@@ -211,11 +212,21 @@ export class WorldView
     return o;
   }
 
+  // Підсвітити межі шарів вітру (0 — не видно)
+  pulseBoundary( alpha: number ): void
+  {
+    this.boundaryGlow?.setAlpha( alpha );
+  }
+
   private buildLayers(): void
   {
     const lvl = this.lvl;
     const dashes = this.add( this.scene.add.graphics().setDepth( 0.5 ) );
     dashes.fillStyle( 0xffffff, DASH_ALPHA );
+    // Та сама межа, але жовта й товща — блимає разом із панеллю вітру, коли гравцеві пояснюють шари
+    const glow = this.add( this.scene.add.graphics().setDepth( 0.6 ).setAlpha( 0 ) );
+    glow.fillStyle( 0xffd23a, 1 );
+    this.boundaryGlow = glow;
     lvl.layers.forEach( ( l, i ) =>
     {
       const y0 = l.top;
@@ -227,6 +238,7 @@ export class WorldView
         for ( let x = -400; x < lvl.width + 400; x += DASH_STEP )
         {
           dashes.fillRect( x, y0 - DASH_H / 2, DASH_LEN, DASH_H );
+          glow.fillRect( x - 2, y0 - DASH_H * 1.5, DASH_LEN + 4, DASH_H * 3 );
         }
       }
       const drift = ( DRIFT_TEX[ lvl.theme ] ?? [ 'p-leaf' ] ).filter( ( k ) => this.scene.textures.exists( k ) );

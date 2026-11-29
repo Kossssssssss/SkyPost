@@ -45,6 +45,9 @@ interface Wallet
   at: { x: number; y: number };
 }
 
+// Скільки стрілок вітру в кожному шарі під час підказки про шари
+const WIND_ARROWS = 4;
+
 export class UIScene extends Phaser.Scene
 {
   private game2?: GameScene;
@@ -80,6 +83,8 @@ export class UIScene extends Phaser.Scene
   private tutStep: TutStep = 'done';
   // Скільки секунд ще блимає панель вітру, коли підказка вперше пояснює шари
   private windPulse = 0;
+  // Стрілки вітру у світі, поки блимає панель вітру: у кожному шарі видно, куди він дме
+  private windArrows: Phaser.GameObjects.Image[] = [];
   // Наступне вікно чи картка щойно відкриваються й мають виринути плавно; перебудова при зміні розміру — без анімації
   private pop = false;
 
@@ -420,6 +425,55 @@ export class UIScene extends Phaser.Scene
     } );
   }
 
+  private drawWindArrows(): void
+  {
+    const lvl = this.gs.lvl;
+    const fade = Math.min( 1, this.windPulse );
+    let n = 0;
+    if ( fade > 0 && this.textures.exists( 'wind-arrow' ) )
+    {
+      const u = this.u;
+      const w = this.scale.width;
+      const cam = this.gs.cameras.main;
+      const pr = this.panelRect;
+      // Чотири невеликі стрілки в шарі, правіше панелі вітру; пливуть за вітром і проявляються й згасають по колу
+      const x0 = pr.x + pr.w + 60 * u;
+      lvl.layers.forEach( ( l, i ) =>
+      {
+        const bottom = layerBottom( lvl, i );
+        const mid = ( l.top + bottom ) / 2;
+        const wind = windAt( lvl, mid, this.gs.s.t );
+        if ( Math.abs( wind ) < 1 )
+        {
+          return;
+        }
+        const dir = Math.sign( wind );
+        // Крайні шари — ближче до сусідньої межі: напрямки видно поруч по обидва боки від неї (і не під підказкою вгорі)
+        const near = Math.min( 70, ( bottom - l.top ) / 3 );
+        const last = lvl.layers.length - 1;
+        const wy = last === 0 ? mid : i === 0 ? bottom - near : i === last ? l.top + near : mid;
+        const y = ( wy - cam.worldView.y ) * cam.zoom;
+        for ( let j = 0; j < WIND_ARROWS; j++ )
+        {
+          const k = ( this.windPulse * 0.7 + j * 0.37 ) % 1;
+          const img = this.windArrows[ n ] ?? this.add.image( 0, 0, 'wind-arrow' ).setDepth( 5 );
+          this.windArrows[ n++ ] = img;
+          const aw = 130 * u;
+          img.setDisplaySize( aw, aw * img.height / img.width ).setFlipX( dir < 0 );
+          const cx = x0 + ( w - x0 ) * ( j + 0.5 ) / WIND_ARROWS;
+          // Час windPulse спадає, тож 1 - k росте: стрілка рухається за вітром. Через одну трохи вище й нижче — не в струнку лінію
+          img.setPosition( cx + dir * ( 1 - k - 0.5 ) * 80 * u, y + ( j % 2 ? 18 : -18 ) * u );
+          img.setAlpha( Math.sin( Math.PI * ( 1 - k ) ) * fade );
+          img.setVisible( true );
+        }
+      } );
+    }
+    for ( let i = n; i < this.windArrows.length; i++ )
+    {
+      this.windArrows[ i ].setVisible( false );
+    }
+  }
+
   private drawWind(): void
   {
     const g = this.windG;
@@ -433,9 +487,11 @@ export class UIScene extends Phaser.Scene
       g.fillStyle( COLORS.ink, 0.45 );
       g.fillRoundedRect( pr.x, pr.y - 10 * u, pr.w, pr.h + 20 * u, 18 * u );
     }
+    const pulse = this.windPulse > 0 ? ( 0.5 + 0.5 * Math.sin( this.windPulse * 8 ) ) * Math.min( 1, this.windPulse ) : 0;
+    this.gs.view.pulseBoundary( pulse );
     if ( this.windPulse > 0 )
     {
-      g.lineStyle( 6 * u, 0xffd23a, ( 0.5 + 0.5 * Math.sin( this.windPulse * 8 ) ) * Math.min( 1, this.windPulse ) );
+      g.lineStyle( 6 * u, 0xffd23a, pulse );
       g.strokeRoundedRect( pr.x - 6 * u, pr.y - 16 * u, pr.w + 12 * u, pr.h + 32 * u, 22 * u );
     }
     const cur = layerIndexAt( lvl, s.y - MID_OFF );
@@ -521,7 +577,8 @@ export class UIScene extends Phaser.Scene
     const h = this.scale.height;
     const cam = this.gs.cameras.main;
     const tg = lvl.targets[ s.target ];
-    const px = ( tg.x + tg.w / 2 - 14 - cam.worldView.x ) * cam.zoom;
+    // Центр зони посадки, а не скринька на її краю: сідати можна будь-де в зоні
+    const px = ( tg.x - cam.worldView.x ) * cam.zoom;
     const py = ( tg.y - 70 - cam.worldView.y ) * cam.zoom;
     const pr = this.panelRect;
     // Відступ із запасом на стрілку довкола значка, щоб вона не різалася краєм екрана
@@ -629,6 +686,7 @@ export class UIScene extends Phaser.Scene
       this.tutStep = this.tut.step;
     }
     this.drawWind();
+    this.drawWindArrows();
     this.drawGas();
     this.drawGuide( dt );
     const cam = this.gs.cameras.main;
