@@ -5,6 +5,7 @@
 // «раз на гравця» виводиться із сейву гри (пройдені рівні, бачене навчання), «раз на сесію» — пам'ять сторінки.
 // Утримання (D1/D7) — у кабінеті CrazyGames.
 // Параметри — лише поля зі схеми analytics/schema.ts (у dev про зайві попереджає консоль).
+// Кожна подія ще несе device (desktop / tablet / mobile) і orient (landscape / portrait), щоб ділити будь-яку метрику за пристроєм.
 //
 // Де відвалюються гравці:
 // - воронка f01…f14: f01…f04 — поки гравець не пройшов жодного рівня (раз на сесію: хто кинув до першої перемоги
@@ -42,10 +43,42 @@ let timer = 0;
 const queue: Batch[ 'e' ] = [];
 // Що вже відправлено за цю сесію (кроки воронки, віхи)
 const sent = new Set<string>();
+// Тип пристрою від порталу (setDevice); без нього — здогадка за екраном
+let device = '';
 
 function sec( ms: number ): number
 {
   return Math.round( ms / 1000 );
+}
+
+// Без даних порталу: сенсорний екран без миші — телефон або планшет (планшет — коротша сторона від 600 px)
+function guessDevice(): string
+{
+  try
+  {
+    if ( !matchMedia( '(pointer: coarse)' ).matches || matchMedia( '(any-pointer: fine)' ).matches )
+    {
+      return 'desktop';
+    }
+    return Math.min( screen.width, screen.height ) >= 600 ? 'tablet' : 'mobile';
+  }
+  catch
+  {
+    return 'desktop';
+  }
+}
+
+// Як гравець тримає екран зараз. Вікно міряємо без повороту #root (index.html), тож це справжня орієнтація
+function orient(): string
+{
+  return window.innerWidth >= window.innerHeight ? 'landscape' : 'portrait';
+}
+
+// desktop, tablet або mobile від порталу; порожнє чи невідоме значення — здогадка за екраном
+export function setDevice( type: string | null ): void
+{
+  const t = ( type ?? '' ).toLowerCase();
+  device = t === 'desktop' || t === 'tablet' || t === 'mobile' ? t : guessDevice();
 }
 
 // ---------- Відправка ----------
@@ -109,7 +142,7 @@ export function track( name: string, params?: Params ): void
   {
     return;
   }
-  queue.push( [ name, params ?? {} ] );
+  queue.push( [ name, { ...params, device: device || ( device = guessDevice() ), orient: orient() } ] );
   if ( queue.length >= FLUSH_AT || document.visibilityState === 'hidden' )
   {
     flush();

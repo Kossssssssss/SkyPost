@@ -6,7 +6,9 @@
 // Рядки. event — назва події, v — версія гри
 export const BLOBS = [
   'event', 'v', 'level', 'world', 'place', 'phase', 'reason', 'action', 'placement', 'via',
-  'platform', 'locale', 'letters', 'difficulty', 'skin', 'slot', 'key', 'url'
+  'platform', 'locale', 'letters', 'difficulty', 'skin', 'slot', 'key', 'url',
+  // device — desktop, tablet або mobile; orient — landscape або portrait (як тримають екран, а не як повернута гра)
+  'device', 'orient'
 ] as const;
 
 // Числа; true/false пишуться як 1/0

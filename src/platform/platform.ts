@@ -39,6 +39,8 @@ export interface Ads
   onPlatformMute( cb: ( muted: boolean ) => void ): void;
   // Мова гравця за даними порталу (наприклад, 'uk-UA'); null — портал не знає
   locale(): string | null;
+  // desktop, tablet або mobile за даними порталу; null — портал не знає
+  deviceType(): string | null;
   storage: KeyValueStorage;
 }
 
@@ -123,6 +125,11 @@ class StubAds implements Ads
     return null;
   }
 
+  deviceType(): string | null
+  {
+    return null;
+  }
+
   private fake( label: string ): Promise<boolean>
   {
     if ( !import.meta.env.DEV )
@@ -163,7 +170,7 @@ interface CgSdk
     addSettingsChangeListener( fn: ( s: { muteAudio: boolean } ) => void ): void;
   };
   data: KeyValueStorage;
-  user?: { systemInfo?: { locale?: string } };
+  user?: { systemInfo?: { locale?: string; device?: { type?: string } } };
 }
 
 class CrazyGamesAds implements Ads
@@ -348,6 +355,18 @@ class CrazyGamesAds implements Ads
     try
     {
       return this.sdk.user?.systemInfo?.locale ?? null;
+    }
+    catch
+    {
+      return null;
+    }
+  }
+
+  deviceType(): string | null
+  {
+    try
+    {
+      return this.sdk.user?.systemInfo?.device?.type ?? null;
     }
     catch
     {

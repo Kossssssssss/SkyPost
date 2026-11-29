@@ -1,5 +1,5 @@
 import { initPlatform, platform } from '../platform/platform.ts';
-import { early, track } from '../platform/analytics.ts';
+import { early, setDevice, track } from '../platform/analytics.ts';
 import { hadSave, loadSave } from './save.ts';
 import { loadLang } from './i18n.ts';
 
@@ -11,6 +11,7 @@ export function gameDataReady(): Promise<void>
 {
   ready ??= initPlatform().then( () =>
   {
+    setDevice( platform.deviceType() );
     loadSave();
     loadLang();
     // Після сейву: з нього видно, новий гравець чи той, що повертається
