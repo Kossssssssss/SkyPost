@@ -15,6 +15,7 @@ import { audio } from './core/audio.ts';
 import { fullscreenOnFirstTap } from './platform/fullscreen.ts';
 import { loadGameFont } from './ui/font.ts';
 import { crashCrumb, crashReport, initCrash } from './platform/crash.ts';
+import { supportRotation } from './platform/rotate.ts';
 
 async function start(): Promise<void>
 {
@@ -28,6 +29,7 @@ async function start(): Promise<void>
   }
   choosePack();
 
+  supportRotation();
   const game = new Phaser.Game( {
     type: Phaser.AUTO,
     parent: 'game',
