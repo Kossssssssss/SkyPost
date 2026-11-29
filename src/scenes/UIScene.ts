@@ -83,6 +83,8 @@ export class UIScene extends Phaser.Scene
   private tutStep: TutStep = 'done';
   // Скільки секунд ще блимає панель вітру, коли підказка вперше пояснює шари
   private windPulse = 0;
+  // Скільки секунд ще блимає шкала газу: гравець уперше перевитратив газ за ★ (або підказка stars на 1-4)
+  private gasPulse = 0;
   // Стрілки вітру у світі, поки блимає панель вітру: у кожному шарі видно, куди він дме
   private windArrows: Phaser.GameObjects.Image[] = [];
   // Наступне вікно чи картка щойно відкриваються й мають виринути плавно; перебудова при зміні розміру — без анімації
@@ -222,6 +224,7 @@ export class UIScene extends Phaser.Scene
     this.pointers.clear();
     this.busy = false;
     this.windPulse = 0;
+    this.gasPulse = 0;
     this.tutStep = g.lvl.id === '1-1' && !save().seenTips.includes( 'tutorial' ) ? 'hold' : 'done';
     ( this.scene.get( 'bg' ) as BgScene ).setTheme( g.lvl.theme );
     this.pop = true;
@@ -634,6 +637,21 @@ export class UIScene extends Phaser.Scene
     g.strokeTriangle( x - s, y - s, x + s, y - s, x, y + s * 0.6 );
   }
 
+  // Перший раз, коли гравець вийшов за риску ★ на шкалі газу (уже після навчання 1-1): блимає шкала й підказка tip_stars.
+  // Раз на гравця; ту саму підказку на 1-4 тоді вже не показуємо. Якщо зараз висить інша підказка — чекаємо, поки зникне
+  private checkGasLesson(): void
+  {
+    const s = this.gs.s;
+    if ( this.tutStep !== 'done' || this.overlay || this.card || this.tip ||s.gas <= this.gs.lvl.gasStar || save().seenTips.includes( 'stars' ) )
+    {
+      return;
+    }
+    save().seenTips.push( 'stars' );
+    persist();
+    this.gasPulse = 4;
+    this.showTip( t( 'tip_stars' ) );
+  }
+
   private drawGas(): void
   {
     const g = this.gasG;
@@ -665,8 +683,17 @@ export class UIScene extends Phaser.Scene
       g.fillRoundedRect( r.x + 4, r.y + 3, Math.max( r.h - 8, r.w * k - 8 ), r.h * 0.3, r.h * 0.15 );
     }
     const sx = r.x + r.w * starK;
+    // Урок газу: шкала обводиться вохрою, риска ★ товщає, підпис дихає
+    const pulse = this.gasPulse > 0 ? ( 0.5 + 0.5 * Math.sin( this.gasPulse * 8 ) ) * Math.min( 1, this.gasPulse ) : 0;
+    if ( pulse > 0 )
+    {
+      g.lineStyle( 6 * u, 0xe8902a, pulse );
+      g.strokeRoundedRect( r.x - 12 * u, r.y - 12 * u, r.w + 24 * u, r.h + 24 * u, ( r.h + 24 * u ) / 2 );
+    }
+    const mw = ( 2 + 3 * pulse ) * u;
     g.fillStyle( 0xffd23a, 1 );
-    g.fillRect( sx - 2 * u, r.y - 8 * u, 4 * u, r.h + 16 * u );
+    g.fillRect( sx - mw, r.y - 8 * u, mw * 2, r.h + 16 * u );
+    this.gasText.setScale( 1 + 0.12 * pulse );
     const left = lvl.fuel !== undefined ? `  ·  ${ t( 'tank', gasUnits( Math.max( 0, tank - s.gas ) ) ) }` : '';
     this.gasText.setText( `${ t( 'gas' ) } ${ gasUnits( s.gas ) } / ${ gasUnits( lvl.gasStar ) }★${ left }` );
     this.gasText.setColor( over ? '#ffc070' : '#ffffff' );
@@ -680,6 +707,8 @@ export class UIScene extends Phaser.Scene
     }
     const dt = Math.min( 0.05, delta / 1000 );
     this.windPulse = Math.max( 0, this.windPulse - dt );
+    this.gasPulse = Math.max( 0, this.gasPulse - dt );
+    this.checkGasLesson();
     if ( this.tut )
     {
       this.tut.update( this.gs, dt );
@@ -871,6 +900,10 @@ export class UIScene extends Phaser.Scene
         if ( lvl.tip === 'layers' )
         {
           this.windPulse = 6.5;
+        }
+        if ( lvl.tip === 'stars' )
+        {
+          this.gasPulse = 4;
         }
       }
       save().seenTips.push( lvl.tip );
@@ -1134,7 +1167,14 @@ export class UIScene extends Phaser.Scene
     rows.forEach( ( r, i ) =>
     {
       const ok = i === 0 ? info.gasOk : info.stampOk;
-      c.add( fitText( label( this, 0, -85 * u + i * 36 * u, ( ok ? '✔ ' : '✖ ' ) + r, 24 * u, ok ? '#24804a' : '#a05050', false ), 600 * u ) );
+      const row = fitText( label( this, 0, -85 * u + i * 36 * u, ( ok ? '✔ ' : '✖ ' ) + r, 24 * u, ok ? '#24804a' : '#a05050', false ), 600 * u );
+      c.add( row );
+      // Без ★ за газ рядок газу кілька разів дихає, коли вже з'явились зірки: саме через нього зірок менше
+      if ( i === 0 && !ok && animate && info.delivered )
+      {
+        const sc = row.scale;
+        this.tweens.add( { targets: row, scale: sc * 1.15, duration: 260, yoyo: true, repeat: 2, ease: 'Sine.inOut', delay: 350 + 3 * 330 + 200 } );
+      }
     } );
     let extraY = 150 * u;
     const late: Phaser.GameObjects.GameObject[] = [];
