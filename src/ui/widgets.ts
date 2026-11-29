@@ -1,12 +1,17 @@
 import Phaser from 'phaser';
 import { audio } from '../core/audio.ts';
 import { baseScale } from '../core/art.ts';
+import { currentLang, isRtl, noSpaces } from '../core/i18n.ts';
 
-export let FONT = '"Trebuchet MS", "Segoe UI", Verdana, Arial, sans-serif';
+// Шрифт гри покриває лише латиницю й кирилицю; японська, китайська, корейська, тайська й арабська
+// беруться із системних шрифтів (у кожної ОС свій), щоб не вантажити кілька мегабайт гліфів
+const FALLBACK = '"Segoe UI", "Hiragino Sans", "Yu Gothic UI", "PingFang SC", "Microsoft YaHei", "Malgun Gothic", "Apple SD Gothic Neo", "Leelawadee UI", "Thonburi", Tahoma, Arial, sans-serif';
+
+export let FONT = `"Trebuchet MS", Verdana, ${ FALLBACK }`;
 
 export function setFont( family: string ): void
 {
-  FONT = `"${ family }", "Trebuchet MS", "Segoe UI", sans-serif`;
+  FONT = `"${ family }", "Trebuchet MS", ${ FALLBACK }`;
 }
 
 export const COLORS = {
@@ -58,7 +63,8 @@ export function label( scene: Phaser.Scene, x: number, y: number, str: string, s
     fontSize: Math.round( size ) + 'px',
     fontStyle: 'bold',
     color,
-    align: 'center'
+    align: 'center',
+    rtl: isRtl()
   } );
   tx.setOrigin( 0.5 );
   if ( stroke !== false )
@@ -74,6 +80,43 @@ export function outline( tx: Phaser.GameObjects.Text, size: number, col: number 
   tx.setStroke( hexOf( col ), Math.max( 3, size * 0.16 ) );
   const d = shade( col, 0.55 );
   tx.setShadow( 0, Math.max( 1.5, size * 0.07 ), `rgba(${ ( d >> 16 ) & 255 },${ ( d >> 8 ) & 255 },${ d & 255 },0.5)`, Math.max( 2, size * 0.1 ), true, true );
+}
+
+// Переносить рядки за шириною. Японська, китайська й тайська пишуться без пробілів, тож там ділимо
+// за словами з Intl.Segmenter (а без нього — за символами), інакше рядок просто вилізе за панель
+export function wrapText( tx: Phaser.GameObjects.Text, width: number ): void
+{
+  if ( !noSpaces() )
+  {
+    tx.setWordWrapWidth( width );
+    return;
+  }
+  const seg = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter( currentLang(), { granularity: 'word' } ) : null;
+  tx.setWordWrapCallback( ( text: string ) =>
+  {
+    const ctx = tx.context;
+    tx.style.syncFont( tx.canvas, ctx );
+    const out: string[] = [];
+    for ( const para of text.split( '\n' ) )
+    {
+      const parts = seg ? Array.from( seg.segment( para ), ( s ) => s.segment ) : Array.from( para );
+      let line = '';
+      for ( const p of parts )
+      {
+        if ( line && ctx.measureText( line + p ).width > width )
+        {
+          out.push( line );
+          line = p.trimStart();
+        }
+        else
+        {
+          line += p;
+        }
+      }
+      out.push( line );
+    }
+    return out;
+  } );
 }
 
 // Зменшує шрифт, доки напис не влізе в рамку (не дрібніше minK від початкового); не влазить і так — обрізає з «…»

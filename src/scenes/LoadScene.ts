@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { queueGameAssets, worldUrl } from './BootScene.ts';
 import { FONT } from '../ui/widgets.ts';
-import { currentLang, type Lang } from '../core/i18n.ts';
+import { loadTips } from '../core/i18n.ts';
 import { gameDataReady } from '../core/startup.ts';
 import { track } from '../platform/analytics.ts';
 
@@ -18,12 +18,6 @@ const BURNER = { x: 302, y: 722 };
 const BASKET = { x: 302, y: 940 };
 // Найшвидше смуга заповнюється за стільки секунд, навіть коли все вже в кеші: інакше екран лише блимне
 const MIN_FILL_S = 1.7;
-
-const TIPS: Record<Lang, string[]> = {
-  uk: [ 'Розгортаємо карту…', 'Розпалюємо пальник…', 'Сортуємо листи…', 'Ловимо попутний вітер…', 'Летимо!' ],
-  ru: [ 'Разворачиваем карту…', 'Разжигаем горелку…', 'Сортируем письма…', 'Ловим попутный ветер…', 'Летим!' ],
-  en: [ 'Unfolding the map…', 'Lighting the burner…', 'Sorting the letters…', 'Catching a tailwind…', 'Let’s fly!' ]
-};
 
 // Екран завантаження: спершу береться лише кілька легких малюнків для нього самого, далі під ним вантажиться вся гра
 export class LoadScene extends Phaser.Scene
@@ -308,7 +302,7 @@ export class LoadScene extends Phaser.Scene
     this.rider.x = this.fill.x - this.fill.displayWidth / 2 + cut * this.fill.scaleX;
     this.pct.setText( Math.round( this.shown * 100 ) + '%' );
 
-    const tips = TIPS[ currentLang() ];
+    const tips = loadTips();
     const idx = this.shown >= 1 ? tips.length - 1 : Math.min( tips.length - 2, Math.floor( this.shown * ( tips.length - 1 ) ) );
     if ( idx !== this.tipIdx )
     {

@@ -10,7 +10,7 @@ import { platform } from '../platform/platform.ts';
 import { milestone, setPlace, track } from '../platform/analytics.ts';
 import { findLevel, nextLevelId, levelUnlocked, worldPerfect, allLevels, WORLD_UNLOCK, worldUnlocked, maxStars } from '../levels/index.ts';
 import { SKINS } from '../core/skins.ts';
-import { button, label, panel, hintPanel, starsRow, uiScale, fitText, fadeIn, popIn, COLORS, inkHex, type Button } from '../ui/widgets.ts';
+import { button, label, panel, hintPanel, wrapText, starsRow, uiScale, fitText, fadeIn, popIn, COLORS, inkHex, type Button } from '../ui/widgets.ts';
 import { pack } from '../ui/pack.ts';
 import { baseScale } from '../core/art.ts';
 import { Tutorial, type TutStep } from '../ui/tutorial.ts';
@@ -887,7 +887,7 @@ export class UIScene extends Phaser.Scene
     this.tip?.destroy();
     // Як і бульбашка навчання: сепія на пергаменті, без обведення
     const tx = label( this, 0, 0, text, 32 * u, inkHex(), false );
-    tx.setWordWrapWidth( Math.min( w * 0.7, 900 * u ) );
+    wrapText( tx, Math.min( w * 0.7, 900 * u ) );
     const ph = Math.max( 140 * u, tx.height + 76 * u );
     const c = this.add.container( w / 2, bottom ? h - ph / 2 - 24 * u : h * 0.24 );
     c.add( hintPanel( this, tx.width + 110 * u, ph ) );

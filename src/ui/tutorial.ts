@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import type { GameScene } from '../scenes/GameScene.ts';
 import { t, type TextKey } from '../core/i18n.ts';
-import { hintPanel, inkHex, label } from './widgets.ts';
+import { hintPanel, inkHex, label, wrapText } from './widgets.ts';
 import { milestone } from '../platform/analytics.ts';
 
 // Навчання на першому рівні: по одному короткому кроку, кожен із маркером у світі гри
@@ -104,7 +104,7 @@ export class Tutorial
     const h = this.scene.scale.height;
     // Панель світла, тож текст темний і без обведення — так він читається на пергаменті
     const tx = label( this.scene, 0, 0, t( TEXT[ this.step ] ), 36 * u, inkHex(), false );
-    tx.setWordWrapWidth( Math.min( w * 0.7, 900 * u ) );
+    wrapText( tx, Math.min( w * 0.7, 900 * u ) );
     const c = this.scene.add.container( w / 2, h * 0.27 );
     // Пергамент нижчий за свої кути виглядає рваною смужкою, тож тримаємо мінімальну висоту
     c.add( hintPanel( this.scene, tx.width + 110 * u, Math.max( 150 * u, tx.height + 80 * u ) ) );

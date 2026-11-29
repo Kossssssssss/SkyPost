@@ -10,7 +10,6 @@ import { FgScene } from './scenes/FgScene.ts';
 import { choosePack } from './ui/pack.ts';
 import { adHooks, platform } from './platform/platform.ts';
 import { gameDataReady } from './core/startup.ts';
-import { LangScene } from './scenes/LangScene.ts';
 import { audio } from './core/audio.ts';
 import { fullscreenOnFirstTap } from './platform/fullscreen.ts';
 import { loadGameFont } from './ui/font.ts';
@@ -45,7 +44,7 @@ async function start(): Promise<void>
     // а не качає вдруге. crossOrigin явно, щоб режим запиту збігався з crossorigin у preload
     loader: { imageLoadType: 'HTMLImageElement', crossOrigin: 'anonymous' },
     render: { antialias: true },
-    scene: [ LoadScene, BootScene, BgScene, GameScene, FgScene, UIScene, MapScene, ShopScene, LangScene ]
+    scene: [ LoadScene, BootScene, BgScene, GameScene, FgScene, UIScene, MapScene, ShopScene ]
   } );
 
   adHooks.onAdStart = () =>

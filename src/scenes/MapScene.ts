@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { t, tn, currentLang, type Lang } from '../core/i18n.ts';
+import { t, tn } from '../core/i18n.ts';
 import { save, starsOf, totalStars, record } from '../core/save.ts';
 import { WORLDS, FUTURE_WORLDS, WORLD_UNLOCK, levelUnlocked, worldUnlocked } from '../levels/index.ts';
 import { MECHANIC_TIPS } from '../core/level.ts';
@@ -12,8 +12,6 @@ import { button, label, panel, painted, starsRow, uiScale, fitText, fadeIn, shad
 import { pack } from '../ui/pack.ts';
 import type { BgScene } from './BgScene.ts';
 import type { Theme } from '../core/level.ts';
-
-const LANG_CODES: Record<Lang, string> = { uk: 'УКР', ru: 'РУС', en: 'ENG' };
 
 // Політика конфіденційності (вимога CrazyGames — згадка в самій грі); збирається scripts/build-privacy.mjs
 const PRIVACY_URL = 'https://kosmogames.pages.dev/sky-post/privacy';
@@ -153,11 +151,6 @@ export class MapScene extends Phaser.Scene
       }
     } );
     top.add( mus );
-    const lang = button( this, w - m - 550 * u, m + bs / 2, {
-      w: 120 * u, h: bs, text: LANG_CODES[ currentLang() ], size: 30 * u, color: COLORS.blue, dark: COLORS.blueDark,
-      onClick: () => this.scene.start( 'lang', { world: this.world } )
-    } );
-    top.add( lang );
 
     const title = wd ? `${ t( 'world', wd.id ) } · ${ tn( wd.name ) }` : `${ t( 'world', this.world ) } · ${ tn( future?.name ?? '' ) }`;
     // Заголовок між стрілками гортання: довга назва світу зменшується, а не налазить на них
