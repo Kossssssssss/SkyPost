@@ -5,6 +5,8 @@ import { LIGHTHOUSE_ART, isLighthouse, lighthouseLayout } from '../core/shapes.t
 import { RES } from '../core/art.ts';
 import { FONT, inkHex } from './widgets.ts';
 import { pack } from './pack.ts';
+import { Critters } from './critters.ts';
+import { Receivers } from './receivers.ts';
 
 // Смуги ground_<тема>.webp і water_<тема>.webp у рівні: висота в одиницях рівня і де на картинці (частка висоти)
 // трава переходить у землю (у води — гребені в суцільну воду). Ця межа стає на лінію ґрунту, трава стирчить над нею.
@@ -81,6 +83,33 @@ interface Drifter
   spin: number;
 }
 
+// Мазок вітру (wind-streak.webp): простий білий мальований мазок, що летить за вітром свого шару й тане.
+// Народжується в кадрі, тож напрямок вітру видно постійно в кожному вітряному шарі, який бачить камера.
+// На текстурі товста кругла голова праворуч, тонкий хвіст ліворуч: голова — спереду, куди дме
+interface Streak
+{
+  img: Phaser.GameObjects.Image;
+  layer: number;
+  age: number;
+  life: number;
+  baseY: number;
+  phase: number;
+}
+
+// Найбільша прозорість мазка. Тіло майже біле (видно на небі), контур темніший (видно на блідих пагорбах);
+// на темному небі мазок і так помітний — тихіше
+const STREAK_ALPHA: Partial<Record<Theme, number>> = { storm: 0.2, night: 0.17 };
+const STREAK_ALPHA_DEF = 0.3;
+// Один мазок на стільки одиниць площі шару в кадрі (кадр ~960x720), не менше 1 і не більше STREAK_MAX на шар
+const STREAK_AREA = 45000;
+const STREAK_MAX = 14;
+// Ширина мазка в одиницях рівня; при сильнішому вітрі трохи довший
+const STREAK_W = 60;
+// Мазок летить швидше за вітер: так напрямок читається з першого погляду (листки летять зі швидкістю вітру)
+const STREAK_SPEED = 2;
+// Позаду листків (1.1), порошинок (1) і всього ігрового, над пунктиром меж шарів (0.5)
+const STREAK_DEPTH = 0.8;
+
 // Що несе вітер у кожній темі (мальовані партикли шлейфу)
 const DRIFT_TEX: Partial<Record<Theme, string[]>> = {
   meadow: [ 'p-leaf', 'p-leaf', 'p-flower' ],
@@ -96,6 +125,10 @@ export const MAILBOX_SCALE = 0.8 / RES * 1.7 * 0.5;
 
 export class WorldView
 {
+  // Тваринки рівня: GameScene передає їм позицію кулі й кличе радіти доставці
+  critters?: Critters;
+  // Тваринки біля скриньок, що чекають листа (GameScene кличе їх радіти, коли лист долетів)
+  receivers?: Receivers;
   private scene: Phaser.Scene;
   private lvl: LevelData;
   private objects: Phaser.GameObjects.GameObject[] = [];
@@ -104,6 +137,9 @@ export class WorldView
   // Перешкоди, у які врізалась куля: їх веде твін відльоту, а не маршрут
   private knocked = new Set<number>();
   private motes: Phaser.GameObjects.Image[] = [];
+  private streaks: Streak[] = [];
+  // Скільки ще чекати до наступного мазка вітру в кожному шарі (с)
+  private streakIn: number[] = [];
   // Погода теми: бризки біля води на морі, легкий сніг у горах
   private spray?: Phaser.GameObjects.Particles.ParticleEmitter;
   private sprayIn = 0;
@@ -164,6 +200,8 @@ export class WorldView
         void n;
       }
     } );
+    // Ліворуч від кожної скриньки — отримувач: перед скринькою й травою, за кулею
+    this.receivers = new Receivers( scene, this.mailboxes, 8.4 );
     // Світло зони посадки — поверх усього у світі (трави, погоди, кулі), щоб межі майданчика було чітко видно.
     // Колона: вузький вертикальний зріз верхньої половини 'soft' (2 px через центр), розтягнутий на ширину майданчика, —
     // по ширині яскравість рівна, тож боки чіткі; угору тане, а низ обрізано рівно по поверхні майданчика.
@@ -204,6 +242,8 @@ export class WorldView
       }
       this.hazards.push( img );
     } );
+    // Тваринки — перед смугою землі й блоками, але за кулею; лапи наземних ховає передня трава (FRONT_DEPTH), як кошик
+    this.critters = new Critters( scene, lvl, 8.5, 8.5 );
   }
 
   private add<T extends Phaser.GameObjects.GameObject>( o: T ): T
@@ -480,8 +520,10 @@ export class WorldView
     void base;
   }
 
-  setActiveTarget( idx: number ): void
+  // instant — без свята в отримувачів (відновлення з чекпойнта)
+  setActiveTarget( idx: number, instant = false ): void
   {
+    this.receivers?.setActive( idx, instant );
     this.lvl.targets.forEach( ( tg, i ) =>
     {
       const m = this.markers[ i ];
@@ -620,6 +662,86 @@ export class WorldView
     this.spray.explode( 6 + Math.floor( Math.random() * 5 ), x, gy - 18 );
   }
 
+  // Мазки вітру: кожен живе 2–3 с — проявляється, летить за вітром свого шару (з поривами), гасне.
+  // Нові з'являються в тій частині шару, яку бачить камера, далеко від сусідніх. Де штиль — мазків немає
+  private updateStreaks( t: number, dt: number, view: Phaser.Geom.Rectangle ): void
+  {
+    const lvl = this.lvl;
+    if ( !this.scene.textures.exists( 'wind-streak' ) )
+    {
+      return;
+    }
+    const peak = STREAK_ALPHA[ lvl.theme ] ?? STREAK_ALPHA_DEF;
+    const live = lvl.layers.map( () => 0 );
+    for ( const s of this.streaks )
+    {
+      if ( !s.img.visible )
+      {
+        continue;
+      }
+      s.age += dt;
+      if ( s.age >= s.life )
+      {
+        s.img.setVisible( false );
+        continue;
+      }
+      live[ s.layer ]++;
+      const w = windAt( lvl, s.baseY, t );
+      s.img.x += w * STREAK_SPEED * dt;
+      s.img.y = s.baseY + Math.sin( t * 1.3 + s.phase ) * 3;
+      if ( Math.abs( w ) > 4 )
+      {
+        s.img.setFlipX( w < 0 );
+      }
+      // Швидко проявляється (0.3 с), летить на повній силі й гасне за останні 0.6 с
+      const env = Math.min( 1, s.age / 0.3, ( s.life - s.age ) / 0.6 );
+      s.img.setAlpha( peak * env * Math.min( 1, Math.abs( w ) / 15 ) );
+    }
+    lvl.layers.forEach( ( l, i ) =>
+    {
+      this.streakIn[ i ] = ( this.streakIn[ i ] ?? Math.random() * 0.5 ) - dt;
+      const y0 = Math.max( l.top, view.y ) + 25;
+      const y1 = Math.min( layerBottom( lvl, i ), view.bottom ) - 25;
+      if ( y1 - y0 < 20 || this.streakIn[ i ] > 0 )
+      {
+        return;
+      }
+      const w = windAt( lvl, ( y0 + y1 ) / 2, t );
+      const want = Phaser.Math.Clamp( Math.round( view.width * ( y1 - y0 ) / STREAK_AREA ), 1, STREAK_MAX );
+      if ( Math.abs( w ) < 4 || live[ i ] >= want )
+      {
+        return;
+      }
+      this.streakIn[ i ] = 0.08 + Math.random() * 0.15;
+      // Кілька спроб знайти місце подалі від інших мазків цього шару, щоб вони не злипались
+      let x = 0;
+      let y = 0;
+      for ( let k = 0; k < 8; k++ )
+      {
+        x = view.x + 40 + Math.random() * Math.max( 1, view.width - 80 );
+        y = y0 + Math.random() * ( y1 - y0 );
+        if ( !this.streaks.some( ( s ) => s.img.visible && Math.abs( s.img.x - x ) < 150 && Math.abs( s.baseY - y ) < 35 ) )
+        {
+          break;
+        }
+      }
+      const s = this.streaks.find( ( q ) => !q.img.visible ) ?? ( () =>
+      {
+        const q: Streak = { img: this.add( this.scene.add.image( 0, 0, 'wind-streak' ).setDepth( STREAK_DEPTH ) ), layer: 0, age: 0, life: 1, baseY: 0, phase: 0 };
+        this.streaks.push( q );
+        return q;
+      } )();
+      const len = STREAK_W * ( 0.85 + Math.random() * 0.3 ) * Math.min( 1.3, 0.8 + Math.abs( w ) / 120 );
+      s.img.setPosition( x, y ).setScale( len / s.img.width, ( len / s.img.width ) * ( 0.85 + Math.random() * 0.3 ) )
+        .setFlipX( w < 0 ).setAlpha( 0 ).setVisible( true );
+      s.layer = i;
+      s.age = 0;
+      s.life = 2 + Math.random();
+      s.baseY = y;
+      s.phase = Math.random() * Math.PI * 2;
+    } );
+  }
+
   update( t: number, dt: number ): void
   {
     this.weatherT = t;
@@ -628,6 +750,7 @@ export class WorldView
     const left = Math.min( 0, view.x );
     const right = Math.max( lvl.width, view.right );
     this.updateSpray( dt, view );
+    this.updateStreaks( t, dt, view );
     // Предмети летять зі швидкістю вітру, гойдаються вгору-вниз і крутяться тим швидше, чим сильніше дме
     for ( const d of this.drifters )
     {
@@ -742,6 +865,10 @@ export class WorldView
 
   destroy(): void
   {
+    this.critters?.destroy();
+    this.critters = undefined;
+    this.receivers?.destroy();
+    this.receivers = undefined;
     for ( const o of this.objects )
     {
       o.destroy();
@@ -751,6 +878,8 @@ export class WorldView
     this.hazards = [];
     this.knocked.clear();
     this.motes = [];
+    this.streaks = [];
+    this.streakIn = [];
     this.mailboxes = [];
     this.markers = [];
   }

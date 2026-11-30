@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import type { LevelData } from '../core/level.ts';
 import { findLevel } from '../levels/index.ts';
 import {
-  cloneState, createState, step, canBurn, hazardPos, DT, NEUTRAL, MID_OFF, ENV_OFF,
+  cloneState, createState, step, canBurn, hazardPos, routeProgress, DT, NEUTRAL, MID_OFF, ENV_OFF,
   EV_BUMP, EV_DEAD, EV_DELIVER, EV_LAND, EV_LIFTOFF, EV_STAMP, EV_WIN, type SimState
 } from '../core/sim.ts';
 import { WorldView, MAILBOX_SCALE } from '../ui/worldView.ts';
@@ -27,6 +27,10 @@ export interface GameInit
 }
 
 export const VIEW_H = 720;
+
+// Темп гри: симуляція (вітер, жар, птахи, каміння) крутиться в стільки разів швидше за реальний час.
+// Фізика й рівні ті самі, тож рівні лишаються прохідними, а пороги ★ за газ (у секундах симуляції) не змінюються
+export const GAME_SPEED = 1.5;
 
 // Мальовані частинки (з assets/trail) замість кодових: p-blob знебарвлений, тож тонується в будь-який колір
 const PAINTED_PARTICLE: Record<string, string> = { dot: 'p-blob', spark: 'p-star' };
@@ -70,6 +74,10 @@ export class GameScene extends Phaser.Scene
   // Точка маршруту-підказки, з якої його програвати: з чекпойнта — найближча до кулі на скриньці
   private ghostFrom = 0;
   burning = false;
+  // Куля радіє після перемоги: підскакує на місці (зсув поверх позиції з симуляції)
+  private hopY = { y: 0 };
+  // Пауза між переляками пілота, коли куля пролітає впритул до небезпеки
+  private scareCd = 0;
   // Стан одразу після останньої доставки (не останньої скриньки): з нього «Продовжити» після програшу.
   // Разом зі станом відновлюється й час, тож птахи, каміння й пориви там само, а газ і марка — чесно ті самі
   checkpoint?: SimState;
@@ -110,6 +118,8 @@ export class GameScene extends Phaser.Scene
     this.burning = false;
     this.attempt = 0;
     this.autopilot = undefined;
+    this.hopY = { y: 0 };
+    this.scareCd = 0;
   }
 
   create(): void
@@ -179,7 +189,7 @@ export class GameScene extends Phaser.Scene
     this.view = new WorldView( this, this.lvl );
     if ( this.checkpoint )
     {
-      this.view.setActiveTarget( this.s.target );
+      this.view.setActiveTarget( this.s.target, true );
       if ( this.s.stamp )
       {
         this.view.hideStamp();
@@ -334,8 +344,7 @@ export class GameScene extends Phaser.Scene
   {
     const lvl = this.lvl;
     const s = this.s;
-    const end = Math.max( ...lvl.targets.map( ( t ) => t.x + t.w / 2 ) );
-    const progress = Phaser.Math.Clamp( ( s.x - lvl.start.x ) / Math.max( 1, end - lvl.start.x ), 0, 1 );
+    const progress = routeProgress( lvl, s );
     return {
       level: this.levelId,
       world: this.levelId.split( '-' )[ 0 ],
@@ -402,7 +411,7 @@ export class GameScene extends Phaser.Scene
     }
     if ( this.phase === 'play' )
     {
-      this.acc += dt;
+      this.acc += dt * GAME_SPEED;
       let ev = 0;
       while ( this.acc >= DT )
       {
@@ -416,13 +425,24 @@ export class GameScene extends Phaser.Scene
       this.handleEvents( ev );
       this.checkStuck( dt );
     }
+    const wasBurning = this.burning;
     this.burning = this.phase === 'play' && this.wantsBurn() && canBurn( this.lvl, this.s, this.bonusFuel );
     audio.burner( this.burning );
+    if ( this.burning && !wasBurning )
+    {
+      this.balloon.react( 'burn' );
+    }
+    if ( this.phase === 'play' )
+    {
+      this.checkNearMiss( dt );
+    }
 
-    this.view.update( this.s.t, dt );
+    this.view.update( this.s.t, dt * GAME_SPEED );
+    this.view.critters?.update( dt * GAME_SPEED, this.s.x, this.s.y, this.phase === 'play' && !this.s.dead );
+    this.view.receivers?.update( dt * GAME_SPEED, this.s.x );
     if ( !this.s.dead )
     {
-      this.balloon.setPosition( this.s.x, this.s.y );
+      this.balloon.setPosition( this.s.x, this.s.y - this.hopY.y );
       const tilt = this.s.grounded ? 0 : Phaser.Math.Clamp( this.s.vx * 0.0025, -0.12, 0.12 ) + Math.sin( this.time.now / 700 ) * 0.02;
       this.balloon.pose( this.burning, this.s.heat, tilt, dt );
     }
@@ -430,7 +450,7 @@ export class GameScene extends Phaser.Scene
     {
       this.trail.emitting = this.phase === 'play' && !this.s.grounded;
     }
-    this.updateGhost( dt );
+    this.updateGhost( dt * GAME_SPEED );
     this.followCamera( dt );
   }
 
@@ -453,6 +473,29 @@ export class GameScene extends Phaser.Scene
     const x = Phaser.Math.Linear( pts[ i * 2 ], pts[ i * 2 + 2 ], f );
     const y = Phaser.Math.Linear( pts[ i * 2 + 1 ], pts[ i * 2 + 3 ], f );
     this.ghostBalloon.setPosition( x, y - ENV_OFF );
+  }
+
+  // Небезпека пролетіла впритул, але не зачепила: пілот здригається
+  private checkNearMiss( dt: number ): void
+  {
+    this.scareCd = Math.max( 0, this.scareCd - dt );
+    if ( this.scareCd > 0 || this.s.dead )
+    {
+      return;
+    }
+    const ex = this.s.x;
+    const ey = this.s.y - ENV_OFF;
+    for ( let i = 0; i < this.lvl.hazards.length; i++ )
+    {
+      const p = hazardPos( this.lvl, i, this.s.t );
+      const near = this.lvl.hazards[ i ].r + 32 + 46;
+      if ( ( p.x - ex ) ** 2 + ( p.y - ey ) ** 2 < near * near )
+      {
+        this.balloon.react( 'scare' );
+        this.scareCd = 1.6;
+        return;
+      }
+    }
   }
 
   private checkStuck( dt: number ): void
@@ -486,6 +529,7 @@ export class GameScene extends Phaser.Scene
       audio.land( !!( ev & EV_BUMP ) );
       this.dust( this.s.x, this.s.y, ev & EV_BUMP ? 14 : 7 );
       this.squash( ev & EV_BUMP ? 0.86 : 0.93 );
+      this.balloon.react( ev & EV_BUMP ? 'bump' : 'land' );
       if ( ev & EV_BUMP )
       {
         this.cameras.main.shake( 120, 0.004 );
@@ -495,10 +539,12 @@ export class GameScene extends Phaser.Scene
     {
       // Відрив від землі: невеликий клубок пилу з-під кошика
       this.dust( this.s.x, this.s.y, 5 );
+      this.balloon.react( 'liftoff' );
     }
     else if ( ev & EV_BUMP )
     {
       audio.bump();
+      this.balloon.react( 'bump' );
     }
     if ( ev & EV_STAMP )
     {
@@ -507,6 +553,7 @@ export class GameScene extends Phaser.Scene
       const st = this.add.image( this.lvl.stamp.x, this.lvl.stamp.y, 'stamp' ).setDepth( 20 );
       this.tweens.add( { targets: st, scale: 2.2, alpha: 0, duration: 500, ease: 'Quad.out', onComplete: () => st.destroy() } );
       this.burst( this.lvl.stamp.x, this.lvl.stamp.y, 'spark', [ 0xffe07a, 0xffffff ], 16 );
+      this.balloon.react( 'stamp' );
       this.game.events.emit( 'stamp' );
     }
     if ( ev & EV_DELIVER )
@@ -519,11 +566,14 @@ export class GameScene extends Phaser.Scene
       const letter = this.add.image( this.s.x, this.s.y - 30, 'letter' ).setDepth( 20 );
       const lk = baseScale( letter );
       letter.setScale( lk );
+      // Лист летить в обійми тваринці біля скриньки (якщо вона є), інакше — у скриньку
+      const to = this.view.receivers?.chest( i ) ?? { x: mb.x, y: mb.y - boxY };
       this.tweens.add( {
-        targets: letter, x: mb.x, y: mb.y - boxY, scale: 0.6 * lk, duration: 380, ease: 'Quad.inOut',
+        targets: letter, x: to.x, y: to.y, scale: 0.6 * lk, duration: 380, ease: 'Quad.inOut',
         onComplete: () =>
         {
           letter.destroy();
+          this.view.receivers?.deliver( i );
           // Лист у скриньці: прапорець опускається, скринька підстрибує
           mb.setTexture( 'mailboxDone' );
           this.burst( mb.x, mb.y - boxY, 'spark', [ 0xffd23a, 0xffffff ], 12 );
@@ -538,6 +588,11 @@ export class GameScene extends Phaser.Scene
       }
       // Поки лист летить, скринька ще чекає — прапорець опуститься, коли лист долетить
       mb.setTexture( 'mailbox' );
+      if ( !this.s.won )
+      {
+        this.balloon.react( 'deliver' );
+      }
+      this.view.critters?.cheer();
       this.game.events.emit( 'deliver', this.s.target );
       early( 'f04_first_letter', { level: this.levelId } );
     }
@@ -555,8 +610,9 @@ export class GameScene extends Phaser.Scene
         {
           this.burst( this.s.x, this.s.y - 60, 'p-letter', [ 0xffffff ], 8, 300, 80 );
         }
-        // Куля радісно підстрибує на місці
-        this.tweens.add( { targets: this.balloon, y: this.balloon.y - 26, duration: 220, ease: 'Quad.out', yoyo: true } );
+        // Куля радісно підстрибує на місці, а пілот у кошику танцює, доки не перейдемо далі
+        this.tweens.add( { targets: this.hopY, y: 26, duration: 240, ease: 'Quad.out', yoyo: true, repeat: 2, repeatDelay: 60 } );
+        this.balloon.react( 'win' );
       } );
       this.time.delayedCall( 1300, () => this.game.events.emit( 'level-won', this ) );
     }
@@ -578,6 +634,7 @@ export class GameScene extends Phaser.Scene
     track( 'level_fail', { ...this.stats(), reason } );
     audio.burner( false );
     const env = skin( save().equip.envelope );
+    this.balloon.react( 'fall' );
     if ( reason === 'water' )
     {
       audio.splash();
@@ -719,7 +776,7 @@ export class GameScene extends Phaser.Scene
       return;
     }
     const t = this.targetCam();
-    const k = 1 - Math.exp( -2.2 * dt );
+    const k = 1 - Math.exp( -3 * dt );
     this.camX += ( t.x - this.camX ) * k;
     this.camY += ( t.y - this.camY ) * k;
     this.cameras.main.centerOn( this.camX, this.camY );

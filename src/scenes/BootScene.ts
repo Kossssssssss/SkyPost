@@ -6,6 +6,7 @@ import { save } from '../core/save.ts';
 import { pack, packLayers } from '../ui/pack.ts';
 import { TRAIL_PARTICLES } from '../core/skins.ts';
 import { findLevel } from '../levels/index.ts';
+import { RECEIVERS, receiverTex } from '../ui/receivers.ts';
 
 const ICONS = [ 'pause', 'play', 'retry', 'map', 'next', 'back', 'sound', 'mute', 'music', 'musicoff', 'shop', 'route', 'ret' ];
 // Скіни, вже перемальовані в акварельному стилі: текстури того ж розміру, що й намальовані кодом.
@@ -72,10 +73,25 @@ export function queueGameAssets( scene: Phaser.Scene ): void
   {
     load( id, 'assets/world/' + id + '.webp' );
   }
-  // Рука навчання: палець піднято / натиснуто, однакове полотно, низ кисті згасає; стрілка вітру для підказки про шари
-  for ( const id of [ 'tut-hand-up', 'tut-hand-down', 'tut-ring', 'wind-arrow' ] )
+  // Рука навчання: палець піднято / натиснуто, однакове полотно, низ кисті згасає;
+  // мазок вітру, що постійно летить у фоні кожного вітряного шару
+  for ( const id of [ 'tut-hand-up', 'tut-hand-down', 'tut-ring', 'wind-streak' ] )
   {
     load( id, 'assets/world/' + id + '.webp' );
+  }
+  // Посилка-подарунок (вікно посилки, мапа) і тваринки на рівнях, що відгукуються на кулю (worldView, ANIMALS)
+  for ( const id of [ 'parcel', 'a-rabbit', 'a-sheep', 'a-crab', 'a-fish', 'a-goat', 'a-marmot', 'a-cow', 'a-frog',
+    'a-sparrow', 'a-sparrow-up', 'a-sparrow-down', 'a-cat', 'a-owl', 'a-duck' ] )
+  {
+    load( id, 'assets/world/' + id + '.webp' );
+  }
+  // Отримувачі пошти біля скриньок: по три кадри (махає вгору, махає вбік, обіймає лист)
+  for ( const kind of RECEIVERS )
+  {
+    for ( let f = 0; f < 3; f++ )
+    {
+      load( receiverTex( kind, f ), 'assets/world/' + receiverTex( kind, f ) + '.webp' );
+    }
   }
   // Монета — валюта покупок (зірки лишились тільки для відкриття світів)
   load( 'coin', 'assets/world/coin.webp' );

@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
 import { t, tn } from '../core/i18n.ts';
-import { save, starsOf, totalStars, record } from '../core/save.ts';
+import { save, persist, starsOf, totalStars, record } from '../core/save.ts';
+import { tasksOpen, chestReady } from '../core/tasks.ts';
+import { openTasks } from '../ui/tasks.ts';
 import { WORLDS, FUTURE_WORLDS, WORLD_UNLOCK, levelUnlocked, worldUnlocked } from '../levels/index.ts';
 import { MECHANIC_TIPS } from '../core/level.ts';
 import { SKINS, skin, trailLook, canBuySomething } from '../core/skins.ts';
@@ -8,7 +10,10 @@ import { BalloonView } from '../ui/balloonView.ts';
 import { THEMES } from '../ui/worldView.ts';
 import { audio } from '../core/audio.ts';
 import { setPlace } from '../platform/analytics.ts';
-import { button, label, panel, painted, starsRow, uiScale, fitText, fadeIn, shade, COLORS, inkHex } from '../ui/widgets.ts';
+import { button, label, panel, hintPanel, wrapText, painted, starsRow, uiScale, fitText, fadeIn, shade, COLORS, inkHex } from '../ui/widgets.ts';
+import { giftAt, giftOpened, giftReady } from '../core/gifts.ts';
+import { openGift } from '../ui/gift.ts';
+import { HAND_TIP } from '../ui/tutorial.ts';
 import { pack } from '../ui/pack.ts';
 import type { BgScene } from './BgScene.ts';
 import type { Theme } from '../core/level.ts';
@@ -29,6 +34,8 @@ export class MapScene extends Phaser.Scene
 {
   private world = 1;
   private root!: Phaser.GameObjects.Container;
+  // Рука й бульбашка підказки магазину (піднімаються над картою наприкінці build)
+  private hint: Phaser.GameObjects.GameObject[] = [];
 
   constructor()
   {
@@ -66,6 +73,7 @@ export class MapScene extends Phaser.Scene
   private build(): void
   {
     this.root.removeAll( true );
+    this.hint = [];
     const w = this.scale.width;
     const h = this.scale.height;
     const u = uiScale();
@@ -119,7 +127,14 @@ export class MapScene extends Phaser.Scene
     const coinX = starsTxt.x + starsTxt.width + 50 * u;
     top.add( this.add.image( coinX, m + bs / 2, 'coin' ).setScale( 64 * u / 256 ) );
     top.add( label( this, coinX + 38 * u, m + bs / 2, String( save().coins ), 40 * u ).setOrigin( 0, 0.5 ) );
-    const shop = button( this, w - m - 150 * u, m + bs / 2, {
+    // Праворуч стовпчиком: «Завдання» вгорі, «Магазин» під ними (тоді рука-підказка магазину нічого не закриває).
+    // Поки завдань немає — магазин у верхньому ряду
+    const stacked = tasksOpen();
+    if ( stacked )
+    {
+      this.tasksButton( top, w - m - 150 * u, m + bs / 2, bs, u );
+    }
+    const shop = button( this, w - m - 150 * u, stacked ? m + bs * 1.5 + 14 * u : m + bs / 2, {
       w: 280 * u, h: bs, text: t( 'shop' ), icon: 'i-shop', size: 30 * u,
       onClick: () => this.scene.start( 'shop', { world: this.world } )
     } );
@@ -131,6 +146,12 @@ export class MapScene extends Phaser.Scene
       bd.setScale( 52 * u / bd.height );
       shop.add( bd );
       this.tweens.add( { targets: bd, scale: bd.scale * 1.12, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' } );
+      // Магазин ще не відкривали: рука показує на кнопку, поруч підказка
+      if ( !save().seenTips.includes( 'shop' ) && this.textures.exists( 'tut-hand-up' ) )
+      {
+        // Під стовпчиком кнопок рука показує на ліву частину «Магазину», щоб не налазити на стрілку гортання світів
+        this.shopHint( stacked ? shop.x - 80 * u : shop.x, shop.y + bs / 2, u, stacked ? 140 : 170 );
+      }
     }
     const mute = button( this, w - m - 340 * u, m + bs / 2, {
       w: bs, h: bs, icon: save().sfx ? 'i-sound' : 'i-mute', color: COLORS.blue, dark: COLORS.blueDark,
@@ -154,7 +175,9 @@ export class MapScene extends Phaser.Scene
 
     const title = wd ? `${ t( 'world', wd.id ) } · ${ tn( wd.name ) }` : `${ t( 'world', this.world ) } · ${ tn( future?.name ?? '' ) }`;
     // Заголовок між стрілками гортання: довга назва світу зменшується, а не налазить на них
-    this.root.add( fitText( label( this, w / 2, m + bs + 70 * u, title, 56 * u ), w - 2 * ( m + bs * 1.2 + 30 * u ) ) );
+    // (і на нижню кнопку стовпчика праворуч, яка стоїть на тій самій висоті)
+    const side = stacked ? m + 300 * u : m + bs * 1.2 + 30 * u;
+    this.root.add( fitText( label( this, w / 2, m + bs + 70 * u, title, 56 * u ), w - 2 * side ) );
 
     const maxW = WORLDS.length + FUTURE_WORLDS.length;
     if ( this.world > 1 )
@@ -282,6 +305,17 @@ export class MapScene extends Phaser.Scene
         }
       }
     }
+    if ( unlocked && this.textures.exists( 'parcel' ) )
+    {
+      const r = Math.min( 62 * u, ( ( x1 - x0 ) / ( count - 1 ) ) * 0.34 );
+      levels.forEach( ( l, i ) =>
+      {
+        if ( giftAt( l.id ) && !giftOpened( l.id ) && i + 1 < count )
+        {
+          this.parcel( l.id, pos( i ), pos( i + 1 ), r, u );
+        }
+      } );
+    }
     // Запам'ятовуємо відкриті рівні; перший показ світу за сесію нічого не анімує
     levels.forEach( ( l ) =>
     {
@@ -342,6 +376,96 @@ export class MapScene extends Phaser.Scene
       window.open( PRIVACY_URL, '_blank', 'noopener' );
     } );
     this.root.add( privacy );
+    // Підказка магазину будується разом із верхньою панеллю, а стежка й вузли — пізніше; підказка має бути над ними
+    this.hint.forEach( ( o ) => this.root.bringToTop( o ) );
+  }
+
+  // Посилка на стежці між рівнем і наступним. Заслужена (рівень пройдено) підстрибує, іскриться й відкривається
+  // натисканням; ще ні — стоїть попереду як мета і лише ворушиться, коли на неї натиснути
+  private parcel( levelId: string, a: { x: number; y: number }, b: { x: number; y: number }, r: number, u: number ): void
+  {
+    const size = Math.max( 44 * u, r * 1.05 );
+    // Стежка між вузлами вигнута вгору на 20u — посилка стоїть на ній
+    const x = ( a.x + b.x ) / 2;
+    const y = ( a.y + b.y ) / 2 - 20 * u - size * 0.3;
+    const box = this.add.image( x, y, 'parcel' );
+    box.setScale( size / box.height );
+    this.root.add( box );
+    box.setInteractive( { useHandCursor: true } );
+    if ( giftReady( levelId ) )
+    {
+      this.tweens.add( { targets: box, y: y - 12 * u, duration: 360, yoyo: true, repeat: -1, repeatDelay: 500, ease: 'Quad.out' } );
+      this.tweens.add( { targets: box, angle: { from: -7, to: 7 }, duration: 180, yoyo: true, repeat: -1, repeatDelay: 680, ease: 'Sine.inOut' } );
+      if ( this.textures.exists( 'p-star' ) )
+      {
+        const k = ( 16 * u ) / this.textures.get( 'p-star' ).getSourceImage().width;
+        const em = this.add.particles( x, y, 'p-star', {
+          x: { min: -size * 0.7, max: size * 0.7 }, y: { min: -size * 0.7, max: size * 0.5 }, lifespan: 800, frequency: 160,
+          scale: { start: 0, end: k, ease: 'Sine.out' }, alpha: { start: 1, end: 0 }, tint: [ 0xffe07a, 0xffffff ]
+        } );
+        this.root.add( em );
+      }
+      box.on( 'pointerup', () =>
+      {
+        audio.click();
+        openGift( this, levelId, () => this.build() );
+      } );
+    }
+    else
+    {
+      box.setAlpha( 0.9 );
+      this.tweens.add( { targets: box, y: y - 4 * u, duration: 1200, yoyo: true, repeat: -1, ease: 'Sine.inOut' } );
+      box.on( 'pointerup', () =>
+      {
+        audio.click();
+        this.tweens.add( { targets: box, angle: { from: -10, to: 10 }, duration: 70, yoyo: true, repeat: 2, onComplete: () => box.setAngle( 0 ) } );
+      } );
+    }
+  }
+
+  // Кнопка «Завдання» (центр x, y) такої самої ширини, як магазин. Печатка «!», коли чекає посилка листоноші
+  // або вікно завдань ще не відкривали
+  private tasksButton( top: Phaser.GameObjects.Container, x: number, y: number, bs: number, u: number ): void
+  {
+    const bw = 280 * u;
+    const b = button( this, x, y, {
+      w: bw, h: bs, text: t( 'tasks' ), icon: 'letter', size: 30 * u,
+      onClick: () =>
+      {
+        if ( !save().seenTips.includes( 'tasks' ) )
+        {
+          save().seenTips.push( 'tasks' );
+          persist();
+        }
+        openTasks( this, () => this.build() );
+      }
+    } );
+    top.add( b );
+    if ( ( chestReady() || !save().seenTips.includes( 'tasks' ) ) && this.textures.exists( 'badge' ) )
+    {
+      const bd = this.add.image( bw / 2 - 14 * u, -bs / 2 + 10 * u, 'badge' );
+      bd.setScale( 52 * u / bd.height );
+      b.add( bd );
+      this.tweens.add( { targets: bd, scale: bd.scale * 1.12, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' } );
+    }
+  }
+
+  // Рука під кнопкою магазину (палець угору) і підказка ліворуч від неї; size — висота руки в u
+  private shopHint( x: number, bottom: number, u: number, size = 170 ): void
+  {
+    const hand = this.add.image( x, bottom + 6 * u, 'tut-hand-up' ).setOrigin( HAND_TIP.x, HAND_TIP.y );
+    hand.setScale( ( size * u ) / hand.height );
+    this.root.add( hand );
+    this.hint.push( hand );
+    this.tweens.add( { targets: hand, y: hand.y + 16 * u, duration: 520, yoyo: true, repeat: -1, ease: 'Sine.inOut' } );
+    const tipW = 380 * u;
+    const tx = label( this, 0, 0, t( 'tip_shop' ), 26 * u, inkHex(), false );
+    wrapText( tx, tipW - 50 * u );
+    const bubble = this.add.container( x - hand.displayWidth * HAND_TIP.x - tipW / 2 - 10 * u, bottom + size * 0.65 * u );
+    bubble.add( hintPanel( this, tipW, Math.max( 100 * u, tx.height + 50 * u ) ) );
+    bubble.add( tx );
+    this.root.add( bubble );
+    this.hint.push( bubble );
   }
 
   private makeTrail( target: BalloonView, k: number ): void

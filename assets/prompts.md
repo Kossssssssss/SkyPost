@@ -3506,3 +3506,451 @@
 - input_image_0: assets/ref/style_ref_512.png
 - input_image_1: —
 - промпт: A single wind gust arrow pointing to the right, a long horizontal arrow shaped from a soft flowing brush stroke with a curled swirl at its tail and a rounded arrowhead, warm cream white paint with soft dusty blue shading along the lower edge, side view, centered, full object in frame with margin, flat solid pure green background, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gust1_s11.png
+- дата: 2026-11-30 15:42
+- модель: runware flux-2-klein-9b-kv, 1536x512, seed 11, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single short wind gust stroke: one smooth horizontal brush stroke with a gentle shallow wave, rounded and slightly thicker at the right end and tapering to a thin sharp point at the left end, pure white paint with a thin uneven sepia ink outline. Side view, the stroke centered and stretching across most of the width, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gust3_s11.png
+- дата: 2026-11-30 15:43
+- модель: runware flux-2-klein-9b-kv, 1536x512, seed 11, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three short wind speed lines: three thin horizontal brush strokes of different lengths stacked closely one above another, each rounded at the right end and tapering to a thin sharp point at the left end, pure white paint with a thin uneven sepia ink outline. Side view, the strokes centered and stretching across most of the width, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gust1_s22.png
+- дата: 2026-11-30 15:43
+- модель: runware flux-2-klein-9b-kv, 1536x512, seed 22, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single short wind gust stroke: one smooth horizontal brush stroke with a gentle shallow wave, rounded and slightly thicker at the right end and tapering to a thin sharp point at the left end, pure white paint with a thin uneven sepia ink outline. Side view, the stroke centered and stretching across most of the width, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gust3_s22.png
+- дата: 2026-11-30 15:43
+- модель: runware flux-2-klein-9b-kv, 1536x512, seed 22, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three short wind speed lines: three thin horizontal brush strokes of different lengths stacked closely one above another, each rounded at the right end and tapering to a thin sharp point at the left end, pure white paint with a thin uneven sepia ink outline. Side view, the strokes centered and stretching across most of the width, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gust1_s33.png
+- дата: 2026-11-30 15:43
+- модель: runware flux-2-klein-9b-kv, 1536x512, seed 33, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single short wind gust stroke: one smooth horizontal brush stroke with a gentle shallow wave, rounded and slightly thicker at the right end and tapering to a thin sharp point at the left end, pure white paint with a thin uneven sepia ink outline. Side view, the stroke centered and stretching across most of the width, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gust3_s33.png
+- дата: 2026-11-30 15:43
+- модель: runware flux-2-klein-9b-kv, 1536x512, seed 33, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three short wind speed lines: three thin horizontal brush strokes of different lengths stacked closely one above another, each rounded at the right end and tapering to a thin sharp point at the left end, pure white paint with a thin uneven sepia ink outline. Side view, the strokes centered and stretching across most of the width, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gust1_s44.png
+- дата: 2026-11-30 15:43
+- модель: runware flux-2-klein-9b-kv, 1536x512, seed 44, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single short wind gust stroke: one smooth horizontal brush stroke with a gentle shallow wave, rounded and slightly thicker at the right end and tapering to a thin sharp point at the left end, pure white paint with a thin uneven sepia ink outline. Side view, the stroke centered and stretching across most of the width, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gust3_s44.png
+- дата: 2026-11-30 15:43
+- модель: runware flux-2-klein-9b-kv, 1536x512, seed 44, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three short wind speed lines: three thin horizontal brush strokes of different lengths stacked closely one above another, each rounded at the right end and tapering to a thin sharp point at the left end, pure white paint with a thin uneven sepia ink outline. Side view, the strokes centered and stretching across most of the width, the flat solid pure green background fills the entire image edge to edge. hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_a_11.png
+- дата: 2026-11-30 16:18
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three objects standing side by side in a row with even spacing: the left is a small kraft cardboard parcel box tied with red twine in a neat bow with a postage stamp on its front, the middle is a small brown rabbit sitting upright facing right, the right is a fluffy cream sheep standing in side view facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_a_22.png
+- дата: 2026-11-30 16:18
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three objects standing side by side in a row with even spacing: the left is a small kraft cardboard parcel box tied with red twine in a neat bow with a postage stamp on its front, the middle is a small brown rabbit sitting upright facing right, the right is a fluffy cream sheep standing in side view facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_a_33.png
+- дата: 2026-11-30 16:18
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three objects standing side by side in a row with even spacing: the left is a small kraft cardboard parcel box tied with red twine in a neat bow with a postage stamp on its front, the middle is a small brown rabbit sitting upright facing right, the right is a fluffy cream sheep standing in side view facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_a_44.png
+- дата: 2026-11-30 16:18
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three objects standing side by side in a row with even spacing: the left is a small kraft cardboard parcel box tied with red twine in a neat bow with a postage stamp on its front, the middle is a small brown rabbit sitting upright facing right, the right is a fluffy cream sheep standing in side view facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_b_11.png
+- дата: 2026-11-30 16:18
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three animals side by side in a row with even spacing: the left is a small red crab with both claws raised, the middle is a small silver blue fish leaping in a curved arc facing right, the right is a white mountain goat with small curved horns standing in side view facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_b_22.png
+- дата: 2026-11-30 16:19
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three animals side by side in a row with even spacing: the left is a small red crab with both claws raised, the middle is a small silver blue fish leaping in a curved arc facing right, the right is a white mountain goat with small curved horns standing in side view facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_b_33.png
+- дата: 2026-11-30 16:19
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three animals side by side in a row with even spacing: the left is a small red crab with both claws raised, the middle is a small silver blue fish leaping in a curved arc facing right, the right is a white mountain goat with small curved horns standing in side view facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_b_44.png
+- дата: 2026-11-30 16:19
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three animals side by side in a row with even spacing: the left is a small red crab with both claws raised, the middle is a small silver blue fish leaping in a curved arc facing right, the right is a white mountain goat with small curved horns standing in side view facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_c_11.png
+- дата: 2026-11-30 16:19
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three animals side by side in a row with even spacing: the left is a plump brown marmot standing upright on its hind legs, the middle is a small brown and cream spotted cow standing in side view facing right, the right is a small sage green frog sitting facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_c_22.png
+- дата: 2026-11-30 16:19
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three animals side by side in a row with even spacing: the left is a plump brown marmot standing upright on its hind legs, the middle is a small brown and cream spotted cow standing in side view facing right, the right is a small sage green frog sitting facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_c_33.png
+- дата: 2026-11-30 16:19
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three animals side by side in a row with even spacing: the left is a plump brown marmot standing upright on its hind legs, the middle is a small brown and cream spotted cow standing in side view facing right, the right is a small sage green frog sitting facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_c_44.png
+- дата: 2026-11-30 16:19
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three animals side by side in a row with even spacing: the left is a plump brown marmot standing upright on its hind legs, the middle is a small brown and cream spotted cow standing in side view facing right, the right is a small sage green frog sitting facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_d_11.png
+- дата: 2026-11-30 16:20
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three small brown sparrows side by side in a row with even spacing, all in side view facing right: the left sparrow is perched standing on its feet with folded wings, the middle sparrow is flying with both wings raised high above its back, the right sparrow is flying with both wings lowered down below its body, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_d_22.png
+- дата: 2026-11-30 16:20
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three small brown sparrows side by side in a row with even spacing, all in side view facing right: the left sparrow is perched standing on its feet with folded wings, the middle sparrow is flying with both wings raised high above its back, the right sparrow is flying with both wings lowered down below its body, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_d_33.png
+- дата: 2026-11-30 16:20
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three small brown sparrows side by side in a row with even spacing, all in side view facing right: the left sparrow is perched standing on its feet with folded wings, the middle sparrow is flying with both wings raised high above its back, the right sparrow is flying with both wings lowered down below its body, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_d_44.png
+- дата: 2026-11-30 16:20
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three small brown sparrows side by side in a row with even spacing, all in side view facing right: the left sparrow is perched standing on its feet with folded wings, the middle sparrow is flying with both wings raised high above its back, the right sparrow is flying with both wings lowered down below its body, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_e_11.png
+- дата: 2026-11-30 16:20
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three animals side by side in a row with even spacing: the left is a grey tabby cat sitting in side view facing right with its tail curled, the middle is a small brown owl perched facing forward, the right is a small brown duck floating facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_e_22.png
+- дата: 2026-11-30 16:21
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three animals side by side in a row with even spacing: the left is a grey tabby cat sitting in side view facing right with its tail curled, the middle is a small brown owl perched facing forward, the right is a small brown duck floating facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_e_33.png
+- дата: 2026-11-30 16:21
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three animals side by side in a row with even spacing: the left is a grey tabby cat sitting in side view facing right with its tail curled, the middle is a small brown owl perched facing forward, the right is a small brown duck floating facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_e_44.png
+- дата: 2026-11-30 16:21
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three animals side by side in a row with even spacing: the left is a grey tabby cat sitting in side view facing right with its tail curled, the middle is a small brown owl perched facing forward, the right is a small brown duck floating facing right, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_sheep_11.png
+- дата: 2026-11-30 16:23
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 11, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single small fluffy cream sheep in side view walking to the right, one head with a dark face at the right end of the body, a short stubby tail at the left end of the body, four thin legs, centered, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_sheep_22.png
+- дата: 2026-11-30 16:23
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 22, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single small fluffy cream sheep in side view walking to the right, one head with a dark face at the right end of the body, a short stubby tail at the left end of the body, four thin legs, centered, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_sheep_33.png
+- дата: 2026-11-30 16:23
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 33, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single small fluffy cream sheep in side view walking to the right, one head with a dark face at the right end of the body, a short stubby tail at the left end of the body, four thin legs, centered, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/gift_sheep_44.png
+- дата: 2026-11-30 16:24
+- модель: runware flux-2-klein-9b-kv, 1024x1024, seed 44, ціна $0.00104
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: A single small fluffy cream sheep in side view walking to the right, one head with a dark face at the right end of the body, a short stubby tail at the left end of the body, four thin legs, centered, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_rabbit_11.png
+- дата: 2026-11-30 16:44
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small brown rabbit in a dusty blue dress standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_rabbit_22.png
+- дата: 2026-11-30 16:44
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small brown rabbit in a dusty blue dress standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_rabbit_33.png
+- дата: 2026-11-30 16:44
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small brown rabbit in a dusty blue dress standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_rabbit_44.png
+- дата: 2026-11-30 16:44
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small brown rabbit in a dusty blue dress standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_squirrel_11.png
+- дата: 2026-11-30 16:44
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small ginger squirrel with a big fluffy tail standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_squirrel_22.png
+- дата: 2026-11-30 16:45
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small ginger squirrel with a big fluffy tail standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_squirrel_33.png
+- дата: 2026-11-30 16:45
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small ginger squirrel with a big fluffy tail standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_squirrel_44.png
+- дата: 2026-11-30 16:45
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small ginger squirrel with a big fluffy tail standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_hedgehog_11.png
+- дата: 2026-11-30 16:45
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small hedgehog wearing an ochre knitted scarf standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_hedgehog_22.png
+- дата: 2026-11-30 16:45
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small hedgehog wearing an ochre knitted scarf standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_hedgehog_33.png
+- дата: 2026-11-30 16:45
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small hedgehog wearing an ochre knitted scarf standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_hedgehog_44.png
+- дата: 2026-11-30 16:45
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small hedgehog wearing an ochre knitted scarf standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_badger_11.png
+- дата: 2026-11-30 16:46
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small badger wearing a brown waistcoat standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_badger_22.png
+- дата: 2026-11-30 16:46
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small badger wearing a brown waistcoat standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_badger_33.png
+- дата: 2026-11-30 16:46
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small badger wearing a brown waistcoat standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_badger_44.png
+- дата: 2026-11-30 16:46
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small badger wearing a brown waistcoat standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_mouse_11.png
+- дата: 2026-11-30 16:46
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small grey mouse wearing a faded red scarf standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_mouse_22.png
+- дата: 2026-11-30 16:46
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small grey mouse wearing a faded red scarf standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_mouse_33.png
+- дата: 2026-11-30 16:46
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small grey mouse wearing a faded red scarf standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_mouse_44.png
+- дата: 2026-11-30 16:47
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small grey mouse wearing a faded red scarf standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_bear_11.png
+- дата: 2026-11-30 16:47
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small brown bear cub wearing a sage green sweater standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_bear_22.png
+- дата: 2026-11-30 16:47
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small brown bear cub wearing a sage green sweater standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_bear_33.png
+- дата: 2026-11-30 16:47
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small brown bear cub wearing a sage green sweater standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_bear_44.png
+- дата: 2026-11-30 16:47
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small brown bear cub wearing a sage green sweater standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right paw raised high above its head with a big smile, the middle one waves the same paw raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_pig_11.png
+- дата: 2026-11-30 16:47
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small pink piglet wearing a straw hat standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right hoof raised high above its head with a big smile, the middle one waves the same hoof raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_pig_22.png
+- дата: 2026-11-30 16:47
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small pink piglet wearing a straw hat standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right hoof raised high above its head with a big smile, the middle one waves the same hoof raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_pig_33.png
+- дата: 2026-11-30 16:48
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small pink piglet wearing a straw hat standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right hoof raised high above its head with a big smile, the middle one waves the same hoof raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_pig_44.png
+- дата: 2026-11-30 16:48
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00299
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small pink piglet wearing a straw hat standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right hoof raised high above its head with a big smile, the middle one waves the same hoof raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_goose_11.png
+- дата: 2026-11-30 16:48
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 11, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small white goose wearing a dusty blue bonnet standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right wing raised high above its head with a big smile, the middle one waves the same wing raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_goose_22.png
+- дата: 2026-11-30 16:48
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 22, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small white goose wearing a dusty blue bonnet standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right wing raised high above its head with a big smile, the middle one waves the same wing raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_goose_33.png
+- дата: 2026-11-30 16:48
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 33, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small white goose wearing a dusty blue bonnet standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right wing raised high above its head with a big smile, the middle one waves the same wing raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style
+
+## assets/raw/recv_goose_44.png
+- дата: 2026-11-30 16:48
+- модель: runware flux-2-klein-9b-kv, 2048x1024, seed 44, ціна $0.00195
+- input_image_0: assets/ref/style_ref_512.png
+- input_image_1: —
+- промпт: Three copies of the same small white goose wearing a dusty blue bonnet standing upright on its hind legs facing the viewer, side by side in a row with even spacing, the identical character in three poses: the left one waves its right wing raised high above its head with a big smile, the middle one waves the same wing raised out to the side, the right one hugs a white envelope letter to its chest and smiles happily, full body visible with feet, on a flat solid pure green background, the flat solid pure green background fills the entire image edge to edge, hand-painted watercolor illustration on textured cream paper, visible paper grain, soft wet-on-wet edges with pigment blooms, thin uneven sepia ink outline, muted earthy palette of sage green, dusty blue, warm cream, faded brick red and ochre, gentle flat daylight, vintage children's picture book style

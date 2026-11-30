@@ -11,7 +11,7 @@ export type TutStep = 'hold' | 'release' | 'stamp' | 'land' | 'done';
 const STEP_NO: Record<TutStep, number> = { hold: 1, release: 2, stamp: 3, land: 4, done: 5 };
 
 // Кінчик пальця на полотні tut-hand-up (частки ширини й висоти)
-const HAND_TIP = { x: 0.343, y: 0.01 };
+export const HAND_TIP = { x: 0.343, y: 0.01 };
 // Зсув кінчика натиснутого пальця (tut-hand-down) від HAND_TIP — звідти розходяться кільця
 const PRESS_TIP = { x: 0.097, y: 0.063 };
 // Цикл жесту «натисни»: коротко піднято, довше натиснуто (з кільцями в мить дотику)

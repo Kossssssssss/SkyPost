@@ -190,6 +190,33 @@ function resolveEnvelope( s: SimState, b: Rect ): number
   return Math.abs( vn ) > 60 ? EV_BUMP : 0;
 }
 
+// Пройдена частина маршруту 0..1: шлях по x від старту через усі скриньки по черзі, у будь-який бік
+// (на 1-3 летять справа наліво, на 1-7 — туди й назад). Доставлені відрізки зараховані повністю
+export function routeProgress( lvl: LevelData, s: SimState ): number
+{
+  if ( s.won )
+  {
+    return 1;
+  }
+  const xs = [ lvl.start.x, ...lvl.targets.map( ( t ) => t.x ) ];
+  let total = 0;
+  let done = 0;
+  for ( let i = 1; i < xs.length; i++ )
+  {
+    const len = Math.abs( xs[ i ] - xs[ i - 1 ] );
+    total += len;
+    if ( i <= s.target )
+    {
+      done += len;
+    }
+    else if ( i === s.target + 1 && len > 0 )
+    {
+      done += len * Math.min( 1, Math.max( 0, ( s.x - xs[ i - 1 ] ) / ( xs[ i ] - xs[ i - 1 ] ) ) );
+    }
+  }
+  return total > 0 ? done / total : 0;
+}
+
 export function onTarget( lvl: LevelData, s: SimState ): boolean
 {
   const tg = lvl.targets[ s.target ];

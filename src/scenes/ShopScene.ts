@@ -5,7 +5,7 @@ import { skinsOf, skin, trailLook, type Skin } from '../core/skins.ts';
 import { audio } from '../core/audio.ts';
 import { milestone, setPlace, track } from '../platform/analytics.ts';
 import { BalloonView, skinFit } from '../ui/balloonView.ts';
-import { button, label, panel, uiScale, fitText, fadeIn, COLORS, inkHex } from '../ui/widgets.ts';
+import { button, label, panel, uiScale, fitText, wrapText, fadeIn, COLORS, inkHex } from '../ui/widgets.ts';
 import { worldPerfect } from '../levels/index.ts';
 import { pack } from '../ui/pack.ts';
 
@@ -34,6 +34,12 @@ export class ShopScene extends Phaser.Scene
   {
     setPlace( 'shop' );
     milestone( 'shop_open', { coins: save().coins } );
+    // Магазин відкрили — підказка «зайди в магазин» більше не потрібна
+    if ( !save().seenTips.includes( 'shop' ) )
+    {
+      save().seenTips.push( 'shop' );
+      persist();
+    }
     this.root = this.add.container( 0, 0 );
     this.scale.on( 'resize', this.build, this );
     this.events.once( 'shutdown', () => this.scale.off( 'resize', this.build, this ) );
@@ -263,6 +269,27 @@ export class ShopScene extends Phaser.Scene
         persist();
       }
       c.add( fitText( label( this, 0, by, t( 'specialShort', sk.world ), 22 * u, '#7a50a0', false ), bw ) );
+    }
+    else if ( sk.gift )
+    {
+      // Подарунок із посилки: не продається, видно, за який рівень
+      const row = this.add.container( 0, by );
+      // Поруч із коробкою мало місця: напис переноситься на два рядки, а не обрізається
+      const tx = label( this, 0, 0, t( 'giftFrom', sk.gift ), 22 * u, '#8a5a2a', false ).setAlign( 'center' );
+      wrapText( tx, bw - 56 * u );
+      fitText( tx, bw - 50 * u, 62 * u );
+      row.add( tx );
+      if ( this.textures.exists( 'parcel' ) )
+      {
+        const ic = this.add.image( 0, 0, 'parcel' );
+        ic.setScale( 40 * u / ic.height );
+        const gap = 8 * u;
+        const left = -( ic.displayWidth + gap + tx.displayWidth ) / 2;
+        ic.x = left + ic.displayWidth / 2;
+        tx.x = left + ic.displayWidth + gap + tx.displayWidth / 2;
+        row.add( ic );
+      }
+      c.add( row );
     }
     else
     {

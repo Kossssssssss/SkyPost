@@ -457,6 +457,39 @@ export function panel( scene: Phaser.Scene, w: number, h: number, color = COLORS
   return g;
 }
 
+// Паперова шкала, як смуга газу в HUD: смужка з рваними торцями і мазок заливки, обрізаний на частку k (0..1).
+// w × h — розмір заливки, центр у (x, y); set( k ) міняє заливку (для анімації)
+export interface Gauge
+{
+  box: Phaser.GameObjects.Container;
+  set( k: number ): void;
+}
+
+export function gauge( scene: Phaser.Scene, x: number, y: number, w: number, h: number, color: number ): Gauge
+{
+  const box = scene.add.container( x, y );
+  if ( !scene.textures.exists( 'gauge' ) || !scene.textures.exists( 'gaugefill-w' ) )
+  {
+    return { box, set: () => undefined };
+  }
+  // Смужка — 3-slice (тягнеться лише вшир, висота = висота текстури), тож висоту задаємо масштабом;
+  // пропорції як у смуги газу: смужка вдвічі вища за заливку
+  const src = scene.textures.get( 'gauge' ).getSourceImage();
+  const k = ( h * 2 ) / src.height;
+  const cap = Math.min( 40, src.width / 4 );
+  box.add( scene.add.nineslice( 0, 0, 'gauge', undefined, Math.max( cap * 2 + 2, ( w + h * 0.9 ) / k ), src.height, cap, cap, 0, 0 ).setScale( k ) );
+  const fill = scene.add.image( -w / 2, 0, 'gaugefill-w' ).setOrigin( 0, 0.5 ).setDisplaySize( w, h * 1.15 ).setTint( color );
+  box.add( fill );
+  const set = ( k: number ) =>
+  {
+    const f = fill.frame;
+    const kk = Math.min( 1, Math.max( 0, k ) );
+    fill.setCrop( 0, 0, f.width * kk, f.height ).setVisible( kk > 0 );
+  };
+  set( 0 );
+  return { box, set };
+}
+
 export function starsRow( scene: Phaser.Scene, x: number, y: number, n: number, size: number, gap = 1.1 ): Phaser.GameObjects.Image[]
 {
   const out: Phaser.GameObjects.Image[] = [];

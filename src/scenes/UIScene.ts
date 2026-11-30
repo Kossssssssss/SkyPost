@@ -3,14 +3,18 @@ import { GameScene } from './GameScene.ts';
 import { BgScene } from './BgScene.ts';
 import { t, tn, hasText } from '../core/i18n.ts';
 import { groundY, layerBottom, layerIndexAt, windAt } from '../core/level.ts';
-import { MID_OFF } from '../core/sim.ts';
+import { MID_OFF, routeProgress } from '../core/sim.ts';
 import { save, persist, applyResult, addFail, record, starsOf, totalStars, type CoinParts } from '../core/save.ts';
 import { audio } from '../core/audio.ts';
 import { platform } from '../platform/platform.ts';
 import { milestone, setPlace, track } from '../platform/analytics.ts';
 import { findLevel, nextLevelId, levelUnlocked, worldPerfect, allLevels, WORLD_UNLOCK, worldUnlocked, maxStars } from '../levels/index.ts';
-import { SKINS } from '../core/skins.ts';
-import { button, label, panel, hintPanel, wrapText, starsRow, uiScale, fitText, fadeIn, popIn, COLORS, inkHex, type Button } from '../ui/widgets.ts';
+import { SKINS, canBuySomething } from '../core/skins.ts';
+import { giftReady, nextGift } from '../core/gifts.ts';
+import { openGift, openChest } from '../ui/gift.ts';
+import { tasks, tasksOpen, taskLetter, taskWin, chestReady, TASK_TEXT, type Task } from '../core/tasks.ts';
+import { openTasks, taskLine } from '../ui/tasks.ts';
+import { button, label, panel, hintPanel, wrapText, starsRow, uiScale, fitText, fadeIn, popIn, gauge, COLORS, inkHex, type Button } from '../ui/widgets.ts';
 import { pack } from '../ui/pack.ts';
 import { baseScale } from '../core/art.ts';
 import { Tutorial, type TutStep } from '../ui/tutorial.ts';
@@ -20,6 +24,9 @@ type Overlay = '' | 'pause' | 'fail' | 'result' | 'final';
 
 const FREE_AFTER = 3;
 const AD_EVERY = 3;
+// Шкала «Майже!» на екрані програшу: від якої частини маршруту її показувати і з якої це вже «майже»
+const PROGRESS_MIN = 0.1;
+const PROGRESS_NEAR = 0.7;
 
 export const gasUnits = ( sec: number ) => Math.round( sec * 10 );
 
@@ -35,8 +42,13 @@ interface ResultInfo
   prevStars: number;
   newSkin?: string;
   newWorld?: number;
+  // За цей рівень чекає посилка (id рівня): відкривається поверх результату
+  gift?: string;
   // Гравець подивився рекламу «×2»: монети за рівень подвоєно
   doubled?: boolean;
+  // Завдання, виконані за цей політ (листи — ще в польоті, решта — перемогою), і монети за них (уже в гаманці)
+  tasks: Task[];
+  taskCoins: number;
 }
 
 interface Wallet
@@ -44,9 +56,6 @@ interface Wallet
   num: Phaser.GameObjects.Text;
   at: { x: number; y: number };
 }
-
-// Скільки стрілок вітру в кожному шарі під час підказки про шари
-const WIND_ARROWS = 4;
 
 export class UIScene extends Phaser.Scene
 {
@@ -75,6 +84,10 @@ export class UIScene extends Phaser.Scene
   private panelRect = { x: 0, y: 0, w: 0, h: 0 };
   private gasRect = { x: 0, y: 0, w: 0, h: 0 };
   private busy = false;
+  // Вікно посилки вже показували на цьому екрані результату
+  private giftShown = false;
+  // Завдання, виконані в поточному польоті
+  private flightTasks: Task[] = [];
   // Щойно показали рекламу між рівнями: до старту наступного рівня rewarded не пропонуємо (правило CrazyGames)
   private afterMidgame = false;
   // Наступна перебудова екрана результату анімує подвоєні монети
@@ -85,8 +98,6 @@ export class UIScene extends Phaser.Scene
   private windPulse = 0;
   // Скільки секунд ще блимає шкала газу: гравець уперше перевитратив газ за ★ (або підказка stars на 1-4)
   private gasPulse = 0;
-  // Стрілки вітру у світі, поки блимає панель вітру: у кожному шарі видно, куди він дме
-  private windArrows: Phaser.GameObjects.Image[] = [];
   // Наступне вікно чи картка щойно відкриваються й мають виринути плавно; перебудова при зміні розміру — без анімації
   private pop = false;
 
@@ -178,7 +189,11 @@ export class UIScene extends Phaser.Scene
     const onWon = () => this.onWon();
     const onFail = () => this.onFail();
     const onPlay = () => this.onPlay();
-    const onDeliver = () => this.refreshIcons();
+    const onDeliver = () =>
+    {
+      this.refreshIcons();
+      this.onTaskLetter();
+    };
     const onStamp = () => this.refreshIcons();
     // Згорнули вкладку чи перемкнулись на іншу програму посеред польоту: ставимо паузу, щоб після повернення
     // політ не продовжився сам, а палець чи пробіл, відпущені поза грою, не лишились «натиснутими»
@@ -221,6 +236,7 @@ export class UIScene extends Phaser.Scene
     this.game2 = g;
     this.overlay = '';
     this.result = undefined;
+    this.flightTasks = [];
     this.pointers.clear();
     this.busy = false;
     this.windPulse = 0;
@@ -426,55 +442,6 @@ export class UIScene extends Phaser.Scene
         img.setTint( 0x8090b0 );
       }
     } );
-  }
-
-  private drawWindArrows(): void
-  {
-    const lvl = this.gs.lvl;
-    const fade = Math.min( 1, this.windPulse );
-    let n = 0;
-    if ( fade > 0 && this.textures.exists( 'wind-arrow' ) )
-    {
-      const u = this.u;
-      const w = this.scale.width;
-      const cam = this.gs.cameras.main;
-      const pr = this.panelRect;
-      // Чотири невеликі стрілки в шарі, правіше панелі вітру; пливуть за вітром і проявляються й згасають по колу
-      const x0 = pr.x + pr.w + 60 * u;
-      lvl.layers.forEach( ( l, i ) =>
-      {
-        const bottom = layerBottom( lvl, i );
-        const mid = ( l.top + bottom ) / 2;
-        const wind = windAt( lvl, mid, this.gs.s.t );
-        if ( Math.abs( wind ) < 1 )
-        {
-          return;
-        }
-        const dir = Math.sign( wind );
-        // Крайні шари — ближче до сусідньої межі: напрямки видно поруч по обидва боки від неї (і не під підказкою вгорі)
-        const near = Math.min( 70, ( bottom - l.top ) / 3 );
-        const last = lvl.layers.length - 1;
-        const wy = last === 0 ? mid : i === 0 ? bottom - near : i === last ? l.top + near : mid;
-        const y = ( wy - cam.worldView.y ) * cam.zoom;
-        for ( let j = 0; j < WIND_ARROWS; j++ )
-        {
-          const k = ( this.windPulse * 0.7 + j * 0.37 ) % 1;
-          const img = this.windArrows[ n ] ?? this.add.image( 0, 0, 'wind-arrow' ).setDepth( 5 );
-          this.windArrows[ n++ ] = img;
-          const aw = 130 * u;
-          img.setDisplaySize( aw, aw * img.height / img.width ).setFlipX( dir < 0 );
-          const cx = x0 + ( w - x0 ) * ( j + 0.5 ) / WIND_ARROWS;
-          // Час windPulse спадає, тож 1 - k росте: стрілка рухається за вітром. Через одну трохи вище й нижче — не в струнку лінію
-          img.setPosition( cx + dir * ( 1 - k - 0.5 ) * 80 * u, y + ( j % 2 ? 18 : -18 ) * u );
-          img.setAlpha( Math.sin( Math.PI * ( 1 - k ) ) * fade );
-          img.setVisible( true );
-        }
-      } );
-    }
-    for ( let i = n; i < this.windArrows.length; i++ )
-    {
-      this.windArrows[ i ].setVisible( false );
-    }
   }
 
   private drawWind(): void
@@ -715,7 +682,6 @@ export class UIScene extends Phaser.Scene
       this.tutStep = this.tut.step;
     }
     this.drawWind();
-    this.drawWindArrows();
     this.drawGas();
     this.drawGuide( dt );
     const cam = this.gs.cameras.main;
@@ -1016,7 +982,18 @@ export class UIScene extends Phaser.Scene
     const g = this.gs;
     const title = g.fail === 'water' ? t( 'splash' ) : g.fail === 'gas' ? t( 'outOfGas' ) : t( 'popped' );
     const resume = g.canResume();
-    const c = this.modal( ( resume ? 720 : 640 ) * u, 440 * u, title );
+    // «Майже!»: скільки маршруту пролетів. Майже нуль не показуємо — це не підбадьорює
+    const p = routeProgress( g.lvl, g.s );
+    const extra = p >= PROGRESS_MIN ? 100 * u : 0;
+    const cw = ( resume ? 720 : 640 ) * u;
+    const ch = 440 * u + extra;
+    const c = this.modal( cw, ch, title );
+    // Решта вмісту зсувається вниз, щоб під заголовком помістилась шкала
+    const dy = extra / 2;
+    if ( extra )
+    {
+      this.failProgress( c, -ch / 2 + 128 * u, Math.min( cw - 220 * u, 440 * u ), p );
+    }
     const fails = save().fails[ g.levelId ] ?? 0;
     const lvl = g.lvl;
     if ( resume )
@@ -1024,14 +1001,14 @@ export class UIScene extends Phaser.Scene
       // Довгий рівень і вже є доставлені листи: «Продовжити» від останньої скриньки або «Спочатку».
       // «Маршрут» теж продовжує з тієї ж скриньки з тим самим газом, лише з примарною лінією
       const cp = g.checkpoint!;
-      c.add( label( this, 0, -95 * u, t( 'cpNote', cp.target, lvl.targets.length ), 24 * u, inkHex(), false ) );
-      c.add( button( this, 0, -5 * u, { w: 420 * u, h: 100 * u, text: t( 'cpContinue' ), icon: 'i-play', color: COLORS.green, dark: COLORS.greenDark, size: 40 * u, onClick: () => this.continueCheckpoint() } ) );
+      c.add( label( this, 0, -95 * u + dy, t( 'cpNote', cp.target, lvl.targets.length ), 24 * u, inkHex(), false ) );
+      c.add( button( this, 0, -5 * u + dy, { w: 420 * u, h: 100 * u, text: t( 'cpContinue' ), icon: 'i-play', color: COLORS.green, dark: COLORS.greenDark, size: 40 * u, onClick: () => this.continueCheckpoint() } ) );
       const route = lvl.hint && !g.hint;
       // Ряд: карта (100), «Спочатку» (240), «Маршрут» (250) з проміжками 16
       const restartW = route ? 240 : 270;
       const x0 = -( 100 + restartW + ( route ? 250 + 32 : 16 ) ) / 2 * u;
-      c.add( button( this, x0 + 50 * u, 120 * u, { w: 100 * u, h: 76 * u, icon: 'i-map', color: COLORS.blue, dark: COLORS.blueDark, onClick: () => this.toMap() } ) );
-      c.add( button( this, x0 + ( 116 + restartW / 2 ) * u, 120 * u, {
+      c.add( button( this, x0 + 50 * u, 120 * u + dy, { w: 100 * u, h: 76 * u, icon: 'i-map', color: COLORS.blue, dark: COLORS.blueDark, onClick: () => this.toMap() } ) );
+      c.add( button( this, x0 + ( 116 + restartW / 2 ) * u, 120 * u + dy, {
         w: restartW * u, h: 76 * u, text: t( 'cpRestart' ), icon: 'i-retry', size: 26 * u, color: COLORS.blue, dark: COLORS.blueDark, onClick: () => this.restart()
       } ) );
       if ( route )
@@ -1041,12 +1018,12 @@ export class UIScene extends Phaser.Scene
           g.hint = true;
           this.continueCheckpoint();
         } );
-        rb.setPosition( x0 + ( 116 + restartW + 16 + 125 ) * u, 120 * u );
+        rb.setPosition( x0 + ( 116 + restartW + 16 + 125 ) * u, 120 * u + dy );
         c.add( rb );
       }
       return;
     }
-    c.add( button( this, 0, -20 * u, { w: 420 * u, h: 100 * u, text: t( 'retry' ), icon: 'i-retry', color: COLORS.green, dark: COLORS.greenDark, size: 40 * u, onClick: () => this.restart() } ) );
+    c.add( button( this, 0, -20 * u + dy, { w: 420 * u, h: 100 * u, text: t( 'retry' ), icon: 'i-retry', color: COLORS.green, dark: COLORS.greenDark, size: 40 * u, onClick: () => this.restart() } ) );
     if ( lvl.hint && !g.hint )
     {
       const rb = this.rewardButton( 'fail_route', t( 'showRoute' ), 'i-route', fails >= FREE_AFTER, fails, () =>
@@ -1054,14 +1031,63 @@ export class UIScene extends Phaser.Scene
         g.hint = true;
         this.restart();
       } );
-      rb.setPosition( 70 * u, 115 * u );
+      rb.setPosition( 70 * u, 115 * u + dy );
       c.add( rb );
-      c.add( button( this, -135 * u, 115 * u, { w: 120 * u, h: 76 * u, icon: 'i-map', color: COLORS.blue, dark: COLORS.blueDark, onClick: () => this.toMap() } ) );
+      c.add( button( this, -135 * u, 115 * u + dy, { w: 120 * u, h: 76 * u, icon: 'i-map', color: COLORS.blue, dark: COLORS.blueDark, onClick: () => this.toMap() } ) );
     }
     else
     {
-      c.add( button( this, 0, 115 * u, { w: 270 * u, h: 76 * u, text: t( 'map' ), icon: 'i-map', color: COLORS.blue, dark: COLORS.blueDark, onClick: () => this.toMap() } ) );
+      c.add( button( this, 0, 115 * u + dy, { w: 270 * u, h: 76 * u, text: t( 'map' ), icon: 'i-map', color: COLORS.blue, dark: COLORS.blueDark, onClick: () => this.toMap() } ) );
     }
+  }
+
+  // Підпис «Майже! Пройдено 85% шляху» і шкала маршруту: куля гравця там, де він упав, скринька в кінці.
+  // Під час появи вікна куля доїжджає до свого місця
+  private failProgress( c: Phaser.GameObjects.Container, y: number, bw: number, p: number ): void
+  {
+    const u = this.u;
+    const pct = Math.min( 99, Math.round( p * 100 ) );
+    const near = p >= PROGRESS_NEAR;
+    const tx = fitText( label( this, 0, y, t( near ? 'failAlmost' : 'failProgress', pct ), 30 * u, near ? '#24804a' : inkHex(), false ), bw + 140 * u );
+    c.add( tx );
+    const by = y + 52 * u;
+    const bar = gauge( this, -14 * u, by, bw, 24 * u, near ? COLORS.green : COLORS.blue );
+    c.add( bar.box );
+    const end = this.add.image( -14 * u + bw / 2 + 34 * u, by - 4 * u, 'mailbox' );
+    end.setScale( 58 * u / end.height );
+    c.add( end );
+    const ball = this.add.image( -14 * u - bw / 2, by - 6 * u, 'env:' + save().equip.envelope );
+    ball.setScale( 50 * u / ball.height );
+    c.add( ball );
+    const place = ( k: number ) =>
+    {
+      // Вікно могли перебудувати (зміна розміру), поки куля їхала
+      if ( !ball.scene )
+      {
+        return;
+      }
+      bar.set( k );
+      ball.x = -14 * u - bw / 2 + bw * k;
+    };
+    if ( !this.pop )
+    {
+      place( p );
+      return;
+    }
+    place( 0 );
+    const st = { k: 0 };
+    this.tweens.add( {
+      targets: st, k: p, duration: 450 + p * 450, delay: 220, ease: 'Cubic.out',
+      onUpdate: () => place( st.k ),
+      onComplete: () =>
+      {
+        if ( near && tx.scene )
+        {
+          const sc = tx.scale;
+          this.tweens.add( { targets: tx, scale: sc * 1.12, duration: 240, yoyo: true, repeat: 1, ease: 'Sine.inOut' } );
+        }
+      }
+    } );
   }
 
   // ---------- Перемога ----------
@@ -1084,7 +1110,11 @@ export class UIScene extends Phaser.Scene
         persist();
       }
     }
-    const info: ResultInfo = { delivered: true, gasOk, stampOk, gas: g.s.gas, gained: res.gained, coins: res.coins, parts: res.parts, prevStars };
+    this.flightTasks.push( ...taskWin( { stamp: stampOk, gas: gasOk, firstTry: g.attempt === 1, firstClear: !res.prev.done, newStars: res.gained } ) );
+    const info: ResultInfo = {
+      delivered: true, gasOk, stampOk, gas: g.s.gas, gained: res.gained, coins: res.coins, parts: res.parts, prevStars,
+      tasks: [ ...this.flightTasks ], taskCoins: this.flightTasks.reduce( ( a, tk ) => a + tk.coins, 0 )
+    };
     const f = findLevel( lvl.id )!;
     const special = SKINS.find( ( s ) => s.world === f.world.id );
     if ( special && !save().owned.includes( special.id ) && worldPerfect( f.world.id ) )
@@ -1105,7 +1135,12 @@ export class UIScene extends Phaser.Scene
     {
       milestone( 'm_world' + info.newWorld, { stars: after } );
     }
-    if ( info.newSkin || info.newWorld || ( prevStars < 3 && starsOf( lvl.id ) === 3 ) )
+    if ( giftReady( lvl.id ) )
+    {
+      info.gift = lvl.id;
+    }
+    this.giftShown = false;
+    if ( info.gift || info.newSkin || info.newWorld || ( prevStars < 3 && starsOf( lvl.id ) === 3 ) )
     {
       platform.happytime();
     }
@@ -1182,7 +1217,7 @@ export class UIScene extends Phaser.Scene
     const wallet = this.walletBadge();
     const gainNow = info.coins * ( info.doubled ? 2 : 1 );
     // Перший показ — гаманець ще без нагороди; щойно подвоїли — без другої порції; інакше вже повний
-    const from = animate ? save().coins - gainNow : this.popGain ? save().coins - info.coins : save().coins;
+    const from = animate ? save().coins - gainNow - info.taskCoins : this.popGain ? save().coins - info.coins : save().coins;
     wallet.num.setText( String( from ) );
     let totalAt: { x: number; y: number } | undefined;
     if ( info.coins > 0 )
@@ -1299,6 +1334,77 @@ export class UIScene extends Phaser.Scene
       this.flyCoins( totalAt, wallet, from, save().coins, delay );
     }
     this.popGain = false;
+    if ( !info.newWorld && !info.newSkin )
+    {
+      if ( canBuySomething( save().coins, save().owned ) && !save().seenTips.includes( 'shop' ) )
+      {
+        // Уперше вистачає монет: кнопка магазину просто на екрані результату, з печаткою «!», пульсує
+        const sb = button( this, 0, extraY + 2 * u, { w: 290 * u, h: 56 * u, text: t( 'shop' ), icon: 'i-shop', size: 27 * u, onClick: () => this.toShop() } );
+        if ( this.textures.exists( 'badge' ) )
+        {
+          const bd = this.add.image( 145 * u - 12 * u, -28 * u + 8 * u, 'badge' );
+          bd.setScale( 46 * u / bd.height );
+          sb.add( bd );
+        }
+        c.add( sb );
+        late.push( sb );
+        this.time.delayedCall( animate ? 2200 : 0, () =>
+        {
+          if ( sb.scene )
+          {
+            this.tweens.add( { targets: sb, scale: 1.08, duration: 520, yoyo: true, repeat: -1, ease: 'Sine.inOut' } );
+          }
+        } );
+      }
+      else if ( info.tasks.length > 0 )
+      {
+        // Виконані завдання: назва (або скільки їх) і монети за них
+        const one = info.tasks.length === 1;
+        const txt = '✔ ' + ( one ? t( TASK_TEXT[ info.tasks[ 0 ].kind ] ) : t( 'tasksDone', info.tasks.length ) );
+        const row = this.coinRow( txt, info.taskCoins, '#24804a', 520 * u );
+        row.y = extraY;
+        c.add( row );
+        late.push( row );
+      }
+      else if ( !info.gift )
+      {
+        // Мета попереду: завдання, якому лишився один крок («ще рівень — і монети»), або наступна посилка.
+        // Посилка просто на наступному рівні важливіша
+        const ng = nextGift();
+        const near = tasks().find( ( tk ) => tk.goal - tk.n === 1 );
+        if ( near && ng !== nextLevelId( lvl.id ) )
+        {
+          const row = this.coinRow( t( 'taskNear', taskLine( near ) ), near.coins, '#8a5a2a', 520 * u );
+          row.y = extraY;
+          c.add( row );
+          late.push( row );
+        }
+        else if ( ng )
+        {
+          const row = this.add.container( 0, extraY );
+          const tx = label( this, 0, 0, t( 'giftNext', ng ), 28 * u, '#8a5a2a', false );
+          row.add( tx );
+          if ( this.textures.exists( 'parcel' ) )
+          {
+            const ic = this.add.image( 0, 0, 'parcel' );
+            ic.setScale( 44 * u / ic.height );
+            const gap = 10 * u;
+            const left = -( ic.displayWidth + gap + tx.width ) / 2;
+            ic.x = left + ic.displayWidth / 2;
+            tx.x = left + ic.displayWidth + gap + tx.width / 2;
+            row.add( ic );
+            this.tweens.add( { targets: ic, angle: { from: -6, to: 6 }, duration: 380, yoyo: true, repeat: -1, ease: 'Sine.inOut' } );
+          }
+          c.add( row );
+          late.push( row );
+        }
+      }
+    }
+    if ( animate && ( info.gift || chestReady() || this.tasksIntro() ) )
+    {
+      // Посилка (і посилка листоноші, і знайомство із завданнями) відкривається, коли зірки й монети вже стали на місце
+      this.time.delayedCall( 2300, () => this.showPending() );
+    }
     // Ряд кнопок уміщається у внутрішню частину пергаменту: 150 + 150 + 230 і проміжки по 20
     const by = 240 * u + both / 2;
     c.add( button( this, -210 * u, by, { w: 150 * u, h: 86 * u, icon: 'i-map', color: COLORS.blue, dark: COLORS.blueDark, onClick: () => this.toMap() } ) );
@@ -1496,9 +1602,147 @@ export class UIScene extends Phaser.Scene
     this.gs.restartLevel( this.gs.levelId, keep );
   }
 
+  // Посилка за рівень: вікно поверх результату. Якщо гравець тисне «Далі» чи «Мапа» раніше, посилка
+  // відкривається спершу, а тоді дія продовжується — подарунок не губиться
+  // Що чекає на екрані результату, по черзі: посилка за рівень, посилка листоноші, знайомство із завданнями.
+  // Показує перше з них і повертає true; після закриття — наступне, а коли нічого не лишилось — then
+  private showPending( then?: () => void ): boolean
+  {
+    if ( this.overlay !== 'result' )
+    {
+      return false;
+    }
+    const next = () =>
+    {
+      this.busy = false;
+      if ( !this.showPending( then ) )
+      {
+        then?.();
+      }
+    };
+    const id = this.result?.gift;
+    if ( id && !this.giftShown && giftReady( id ) )
+    {
+      this.giftShown = true;
+      this.busy = true;
+      openGift( this, id, ( equipped ) =>
+      {
+        if ( equipped )
+        {
+          this.gs.balloon.applySkins();
+        }
+        next();
+      } );
+      return true;
+    }
+    if ( chestReady() )
+    {
+      this.busy = true;
+      openChest( this, () =>
+      {
+        // Монети з посилки — у гаманець на екрані результату
+        this.rebuild();
+        next();
+      } );
+      return true;
+    }
+    if ( this.tasksIntro() )
+    {
+      save().seenTips.push( 'tasks' );
+      persist();
+      this.busy = true;
+      openTasks( this, next );
+      return true;
+    }
+    return false;
+  }
+
+  // Завдання щойно відкрились (перемога на 1-2), а вікно з ними ще не показували
+  private tasksIntro(): boolean
+  {
+    return tasksOpen() && !save().seenTips.includes( 'tasks' );
+  }
+
+  // Рядок «текст +N» з монетою, по центру; maxW — найбільша ширина тексту
+  private coinRow( text: string, coins: number, color: string, maxW: number ): Phaser.GameObjects.Container
+  {
+    const u = this.u;
+    const row = this.add.container( 0, 0 );
+    const tx = fitText( label( this, 0, 0, text, 28 * u, color, false ), maxW );
+    const num = label( this, 0, 0, '+' + coins, 28 * u, color, false );
+    const coin = this.add.image( 0, 0, 'coin' ).setScale( 40 * u / 256 );
+    const gap = 14 * u;
+    const total = tx.displayWidth + gap + num.width + 6 * u + coin.displayWidth;
+    tx.x = -total / 2 + tx.displayWidth / 2;
+    num.x = tx.x + tx.displayWidth / 2 + gap + num.width / 2;
+    coin.x = num.x + num.width / 2 + 6 * u + coin.displayWidth / 2;
+    row.add( [ tx, num, coin ] );
+    return row;
+  }
+
+  // Лист доставлено: завдання «доставити листи» могло виконатись просто в польоті
+  private onTaskLetter(): void
+  {
+    if ( this.gs.phase === 'editor' )
+    {
+      return;
+    }
+    const done = taskLetter();
+    if ( done.length > 0 )
+    {
+      this.flightTasks.push( ...done );
+      done.forEach( ( tk, i ) => this.time.delayedCall( i * 900, () => this.taskToast( tk ) ) );
+    }
+  }
+
+  // Плашка під іконками листів праворуч угорі: «✔ Доставити листи +15», виїжджає справа й тане
+  private taskToast( tk: Task ): void
+  {
+    if ( this.overlay )
+    {
+      return;
+    }
+    const u = this.u;
+    const w = this.scale.width;
+    const m = 22 * u;
+    const bs = 84 * u;
+    const row = this.coinRow( '✔ ' + t( TASK_TEXT[ tk.kind ] ), tk.coins, '#24804a', 420 * u );
+    const pw = row.getBounds().width + 70 * u;
+    const ph = 72 * u;
+    const c = this.add.container( w - m - pw / 2, m + bs + 30 * u + ph / 2 );
+    c.add( hintPanel( this, pw, ph ) );
+    c.add( row );
+    this.layer.add( c );
+    audio.coin( 2 );
+    c.x += pw + m;
+    this.tweens.add( { targets: c, x: w - m - pw / 2, duration: 360, ease: 'Back.out' } );
+    this.tweens.add( {
+      targets: c, alpha: 0, delay: 2400, duration: 400, ease: 'Sine.in',
+      onComplete: () => c.destroy()
+    } );
+  }
+
+  private toShop(): void
+  {
+    if ( this.busy || this.showPending( () => this.toShop() ) )
+    {
+      return;
+    }
+    this.overlay = '';
+    this.afterMidgame = false;
+    platform.gameplayStop();
+    const f = findLevel( this.gs.levelId );
+    this.scene.stop( 'game' );
+    if ( !pack )
+    {
+      this.scene.stop( 'bg' );
+    }
+    this.scene.start( 'shop', { world: f?.world.id ?? 1 } );
+  }
+
   private async goNext(): Promise<void>
   {
-    if ( this.busy )
+    if ( this.busy || this.showPending( () => void this.goNext() ) )
     {
       return;
     }
@@ -1543,7 +1787,7 @@ export class UIScene extends Phaser.Scene
 
   private toMap( world?: number ): void
   {
-    if ( this.busy )
+    if ( this.busy || this.showPending( () => this.toMap( world ) ) )
     {
       return;
     }

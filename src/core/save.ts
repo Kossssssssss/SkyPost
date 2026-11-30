@@ -1,5 +1,6 @@
 import { platform } from '../platform/platform.ts';
 import { cleared, setClears, setCoins, track, type Params } from '../platform/analytics.ts';
+import type { TaskState } from './tasks.ts';
 
 export interface LevelRecord
 {
@@ -25,6 +26,10 @@ export interface SaveData
   music: boolean;
   seenTips: string[];
   lastLevel: string;
+  // Відкриті посилки: id рівнів, за які подарунок уже розпаковано
+  gifts: string[];
+  // Завдання листоноші (core/tasks.ts)
+  tasks: TaskState;
 }
 
 const KEY = 'skypost.save.v1';
@@ -79,7 +84,9 @@ function fresh(): SaveData
     sfx: true,
     music: true,
     seenTips: [],
-    lastLevel: '1-1'
+    lastLevel: '1-1',
+    gifts: [],
+    tasks: { list: [], done: 0, chests: 0 }
   };
 }
 
