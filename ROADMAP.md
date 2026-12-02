@@ -99,5 +99,5 @@
 ## Довідка
 
 - Пароль звітів аналітики — секрет `REPORT_PASSWORD`; задати заново: `npx wrangler secret put REPORT_PASSWORD --config analytics/wrangler.jsonc`. Оновити Worker: `npx wrangler deploy --config analytics/wrangler.jsonc`.
-- Політика конфіденційності: https://kosmogames.pages.dev/sky-post/privacy. Оновлення: `npx wrangler pages deploy legal/site --project-name kosmogames --branch main` — запускати з порожньої теки з абсолютним шляхом до `legal/site`, інакше wrangler може сам переналаштувати проєкт під Workers і задеплоїти всю гру.
+- Політика конфіденційності — спільна для всіх ігор Kosmo Games (Sky Post, Clean the Ocean): https://kosmogames.pages.dev/privacy; стара адреса /sky-post/privacy, зашита в гру, веде туди (`legal/site/_redirects`). Збирає `node scripts/build-privacy.mjs`. Оновлення: `npx wrangler pages deploy legal/site --project-name kosmogames --branch main` — запускати з порожньої теки з абсолютним шляхом до `legal/site`, інакше wrangler може сам переналаштувати проєкт під Workers і задеплоїти всю гру.
 - Відео для порталу перезаписує `src/editor/video.ts` (як — у SUBMISSION.md).
